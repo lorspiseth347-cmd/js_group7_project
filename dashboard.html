@@ -739,9 +739,116 @@
           </div>
 
           <div class="top-actions">
-            <button class="notification">
-              <i class="bi bi-bell"></i><span></span>
-            </button>
+            <div
+              class=" position-relative"
+              type="button"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#messageCanvas5"
+            >
+              <i class="bi bi-bell fs-3"></i></i> 
+
+              <span
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+              >
+                3
+              </span>
+            </div>
+
+            <!-- Offcanvas -->
+            <div
+              class="offcanvas offcanvas-end"
+              tabindex="-1"
+              id="messageCanvas5"
+              data-bs-backdrop="false"
+            >
+              <!-- Header -->
+              <div class="offcanvas-header border-bottom">
+                <div>
+                  <h5 class="offcanvas-title fw-bold">Messages</h5>
+                  <small class="text-muted">You have 3 unread messages</small>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="offcanvas"
+                ></button>
+              </div>
+
+              <!-- Body -->
+              <div class="offcanvas-body p-0">
+                <!-- Message 1 -->
+                <div class="d-flex align-items-center p-3 border-bottom">
+                  <img
+                    src="https://i.pravatar.cc/100?img=12"
+                    class="rounded-circle me-3"
+                    width="50"
+                    height="50"
+                    alt="User"
+                  />
+
+                  <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between">
+                      <h6 class="mb-1 fw-bold">John Smith</h6>
+                      <small class="text-muted">10:30 AM</small>
+                    </div>
+
+                    <p class="text-muted small mb-0">
+                      Hello, is the BMW available today?
+                    </p>
+                  </div>
+
+                  <span class="badge bg-primary rounded-pill ms-2">1</span>
+                </div>
+
+                <!-- Message 2 -->
+                <div class="d-flex align-items-center p-3 border-bottom">
+                  <img
+                    src="https://i.pravatar.cc/100?img=32"
+                    class="rounded-circle me-3"
+                    width="50"
+                    height="50"
+                    alt="User"
+                  />
+
+                  <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between">
+                      <h6 class="mb-1 fw-bold">Sarah Johnson</h6>
+                      <small class="text-muted">09:15 AM</small>
+                    </div>
+
+                    <p class="text-muted small mb-0">
+                      I have completed my booking.
+                    </p>
+                  </div>
+
+                  <span class="badge bg-primary rounded-pill ms-2">2</span>
+                </div>
+
+                <!-- Message 3 -->
+                <div class="d-flex align-items-center p-3 border-bottom">
+                  <img
+                    src="https://i.pravatar.cc/100?img=11"
+                    class="rounded-circle me-3"
+                    width="50"
+                    height="50"
+                    alt="User"
+                  />
+
+                  <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between">
+                      <h6 class="mb-1 fw-bold">David Lee</h6>
+                      <small class="text-muted">Yesterday</small>
+                    </div>
+
+                    <p class="text-muted small mb-0">
+                      Thank you for your service!
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <div class="admin-profile">
               <img src="https://i.pravatar.cc/100?img=12" alt="Admin" />
               <div>
@@ -811,7 +918,11 @@
                 <p>Manage your available rental vehicles.</p>
               </div>
               <label for="r-cars"
-                ><a class="text-decoration-none text-dark" href="carType/allcar.html">View all </a><i class="bi bi-arrow-right"></i
+                ><a
+                  class="text-decoration-none text-dark"
+                  href="carType/allcar.html"
+                  >View all </a
+                ><i class="bi bi-arrow-right"></i
               ></label>
             </div>
 
@@ -881,9 +992,9 @@
                       class="d-flex justify-content-between align-items-center"
                     >
                       <h5 class="price">Available : 6</h5>
-                    <a href="carType/BMW.html">
+                      <a href="carType/BMW.html">
                         <button class="manage-btn">View Car</button>
-                    </a>
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -938,7 +1049,6 @@
                       <td>$450</td>
                       <td><span class="status confirmed">Confirmed</span></td>
                     </tr>
-                  
                   </tbody>
                 </table>
               </div>
@@ -954,7 +1064,7 @@
               </div>
               <button
                 type="button"
-                class="btn btn-primary"
+                class="btn btn-warning"
                 data-bs-toggle="modal"
                 data-bs-target="#exampleModal1"
               >
@@ -1095,7 +1205,7 @@
                           >
                             Cancel
                           </button>
-                          <button type="submit" class="btn btn-primary px-4">
+                          <button type="submit" class="btn btn-warning px-4">
                             <i class="bi bi-plus-lg me-1"></i> Add Car
                           </button>
                         </div>
@@ -1342,7 +1452,7 @@
                       <td><strong>BMW 5 Series</strong></td>
                       <td>Petrol</td>
                       <td>$62</td>
-                      <td>1     </td>
+                      <td>1</td>
                       <td><span class="status confirmed">Available</span></td>
                       <td>
                         <i class="bi bi-pencil-square"></i>
@@ -1389,7 +1499,7 @@
           </div>
 
           <!-- ============ BOOKINGS ============ -->
-          <div class="page" id="page-bookings">
+          <div style="height: 150vh;" class="page" id="page-bookings">
             <div class="page-heading">
               <div>
                 <h3>Bookings</h3>
@@ -1451,8 +1561,8 @@
                       <td>$90</td>
                       <td><span class="status confirmed">Confirmed</span></td>
                       <td>
-                        <i class="bi bi-pencil-square "></i>
-                        <i class="bi bi-trash3 ms-2 "></i>
+                        <i class="bi bi-pencil-square"></i>
+                        <i class="bi bi-trash3 ms-2"></i>
                       </td>
                     </tr>
                     <tr data-status="confirmed">
@@ -1655,7 +1765,6 @@
                       <td>$186</td>
                       <td><span class="status confirmed">Paid</span></td>
                     </tr>
-                    
                   </tbody>
                 </table>
               </div>
