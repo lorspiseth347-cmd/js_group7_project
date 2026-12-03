@@ -9,7 +9,6 @@ let product = Allcar.find((item) => item.id === id);
 // Get HTML element
 let detail = document.getElementById("productDetail");
 
-
 // Display product
 if (product) {
   detail.innerHTML = `
@@ -294,6 +293,7 @@ if (product) {
               </div>
 
               <button
+                onclick="bookingCar(${product.id})"
                 type="button"
                 class="btn btn-book"
                 data-bs-toggle="modal"
@@ -323,32 +323,84 @@ if (product) {
 let pickupdate = document.getElementById("pickupdate");
 let returndate = document.getElementById("returndate");
 let totalday = document.getElementById("totalday");
+let totaldayIncart = document.getElementById("totaldayIncart");
 let totalprice = document.getElementById("totalprice");
+
 
 // Calculate rental days
 function calculateday() {
+  let pickup = new Date(pickupdate.value);
+  let returnday = new Date(returndate.value);
 
-    let pickup = new Date(pickupdate.value);
-    let returnday = new Date(returndate.value);
+  // Calculate difference
+  let count = returnday - pickup;
 
-    // Calculate difference
-    let count = returnday - pickup;
+  // Convert milliseconds to days
+  let days = count / (1000 * 60 * 60 * 24);
 
-    // Convert milliseconds to days
-    let days = count / (1000 * 60 * 60 * 24);
-
-    if (pickupdate.value && returndate.value && days > 0) {
-        totalday.innerHTML = days + " / days";
-        let price = days*product.price
-        totalprice.innerHTML = "$" + price
-
-    } else {
-        totalday.innerHTML = 0;
-    }
-
-
+  if (pickupdate.value && returndate.value && days > 0) {
+    totalday.innerHTML = days + " / days";
+    let price = days * product.price;
+    totalprice.innerHTML = "$" + price;
+    totaldayIncart.innerHTML = days + " / days"
+  } else {
+    totalday.innerHTML = 0;
+  }
 }
 
 // Listen for date changes
 pickupdate.addEventListener("change", calculateday);
 returndate.addEventListener("change", calculateday);
+
+function bookingCar(id) {
+
+  // Find selected car
+  let selectedCar = Allcar.find((car) => car.id === id);
+
+  if (!selectedCar) {
+    alert("Car not found!");
+    return;
+  }
+
+  // Check dates
+  if (!pickupdate.value || !returndate.value) {
+    alert("Please select both dates!");
+    return;
+  }
+
+  // Calculate days
+  let pickup = new Date(pickupdate.value);
+  let returnday = new Date(returndate.value);
+
+  let count = returnday - pickup;
+
+  let days = count / (1000 * 60 * 60 * 24);
+
+  if (days <= 0) {
+    alert("Return date must be after pick-up date!");
+    return;
+  }
+
+  // Get existing booking
+  let bookingCart = JSON.parse(
+    localStorage.getItem("bookingCart")
+  ) || [];
+
+  // Create booking object
+  let bookingData = {
+    ...selectedCar,
+    pickupDate: pickupdate.value,
+    returnDate: returndate.value,
+    totalDays: days
+  };
+
+  // Save booking
+  bookingCart.push(bookingData);
+
+  localStorage.setItem(
+    "bookingCart",
+    JSON.stringify(bookingCart)
+  );
+
+  console.log("Booking saved:", bookingData);
+}

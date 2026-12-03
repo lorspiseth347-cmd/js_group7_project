@@ -302,7 +302,7 @@ if (bmwA) {
                   </a>
 
                   <button
-                    
+                     onclick="bookingCar(${item.id})"
                     type="button"
                     class="booking btn btn-warning w-100 fw-bold ms-2"
                     data-bs-toggle="modal"

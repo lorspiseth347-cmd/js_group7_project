@@ -2,12 +2,11 @@ let bookingCart = JSON.parse(localStorage.getItem("bookingCart")) || [];
 
 let cartContainer = document.getElementById("bookingCart");
 
-bookingCart.forEach((car ,index) => {
-
+bookingCart.forEach((car, index) => {
   if (!car) return;
 
   cartContainer.innerHTML += `
-    <div class="card shadow-sm border-0 mb-4">
+    <div class="card shadow-sm border-0 mb-2">
       <div class="card-body p-3">
 
         <div class="row align-items-center">
@@ -16,7 +15,7 @@ bookingCart.forEach((car ,index) => {
             <img
               src="${car.images}"
               class="img-fluid rounded"
-              style="width:100%; height:180px; object-fit:cover;"
+              style="width:100%; height:auto; object-fit:cover;"
             >
           </div>
 
@@ -35,30 +34,28 @@ bookingCart.forEach((car ,index) => {
 
             </div>
 
-            <p class="text-muted mb-2">
-              ${car.description}
-            </p>
+         
 
             <div class="d-flex gap-3 flex-wrap mb-3">
 
-              <span>
+              <span class="text-muted">
                 <i class="bi bi-people"></i>
                 ${car.seat} Seats
               </span>
 
-              <span>
+              <span class="text-muted">
                 <i class="bi bi-gear"></i>
                 ${car.transmission}
               </span>
 
-              <span>
+              <span class="text-muted">
                 <i class="bi bi-car-front"></i>
                 ${car.type}
               </span>
 
             </div>
 
-            <hr>
+         
 
             <div class="d-flex justify-content-between align-items-center">
 
@@ -69,9 +66,15 @@ bookingCart.forEach((car ,index) => {
                 </h5>
               </div>
 
-              <span class="badge bg-warning text-dark">
-                Booking Selected
-              </span>
+             <div class="text-center">
+               <span class="badge bg-success ">
+                Booking successfully
+                </span> </br>
+               <span class="text-center text-muted fw-bold">
+  ${car.totalDays || 0} / days
+</span>
+             </div>
+
 
             </div>
 
@@ -82,16 +85,11 @@ bookingCart.forEach((car ,index) => {
   `;
 });
 
-
 // Remove car function
 function removeCar(index) {
-
   bookingCart.splice(index, 1);
 
-  localStorage.setItem(
-    "bookingCart",
-    JSON.stringify(bookingCart)
-  );
+  localStorage.setItem("bookingCart", JSON.stringify(bookingCart));
 
   location.reload();
 }

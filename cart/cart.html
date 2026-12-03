@@ -68,21 +68,10 @@
   </head>
 
   <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
-      <div class="container">
-        <a href="../index.html" class="navbar-brand fw-bold">
-          <span class="text-warning">CAR.</span> Rent
-        </a>
-
-        <a href="../index.html" class="btn btn-outline-warning">
-          <i class="bi bi-arrow-left"></i> Continue Booking
-        </a>
-      </div>
-    </nav>
-
+    
     <!-- Main Content -->
     <div class="container py-5">
+      <button class="btn btn-secondary mb-4" onclick="history.back()">Go back</button>
       <div class="mb-4">
         <h2 class="fw-bold">My Booking Cart</h2>
         <p class="text-muted">Manage your selected rental cars.</p>
@@ -188,5 +177,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="cartShow.js"></script>
+    <script src="../data/data.js"></script>
   </body>
 </html>
