@@ -302,6 +302,7 @@ if (product) {
                 <i class="bi bi-calendar-check"></i>
                 Book Now
               </button>
+              
             </form>
 
             <p class="text-center text-secondary mt-3 small">
