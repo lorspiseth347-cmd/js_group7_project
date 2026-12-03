@@ -191,7 +191,7 @@ if (avatrA) {
                 class="bg-warning fw-bold badge"
                 style="position: absolute; top: 10px; right: 10px"
               >
-                5 Available
+                ${item.available} Available
               </span>
 
               <div class="card-body">
@@ -229,6 +229,7 @@ if (avatrA) {
                   </a>
 
                   <button
+                    onclick="bookingCar(${item.id})"
                     type="button"
                     class="booking btn btn-warning w-100 fw-bold ms-2"
                     data-bs-toggle="modal"
@@ -263,7 +264,7 @@ if (bmwA) {
                 class="bg-warning fw-bold badge"
                 style="position: absolute; top: 10px; right: 10px"
               >
-                5 Available
+                ${item.available} Available
               </span>
 
               <div class="card-body">
@@ -301,6 +302,7 @@ if (bmwA) {
                   </a>
 
                   <button
+                    
                     type="button"
                     class="booking btn btn-warning w-100 fw-bold ms-2"
                     data-bs-toggle="modal"
@@ -545,6 +547,7 @@ if (allCar) {
                   </a>
 
                   <button
+                    onclick="bookingCar(${item.id})"
                     type="button"
                     class="booking btn btn-warning w-100 fw-bold ms-2"
                     data-bs-toggle="modal"
@@ -559,4 +562,27 @@ if (allCar) {
     `;
     allCar.innerHTML += cart2;
   }
+}
+
+function bookingCar(id) {
+  // Find selected car
+  let selectedCar = Allcar.find((car) => car.id === id);
+
+
+  // Check whether car exists
+  if (!selectedCar) {
+    console.log("Car not found!");
+    return;
+  }
+
+  // Get existing booking data
+  let bookingCart = JSON.parse(localStorage.getItem("bookingCart")) || [];
+
+  // Add selected car
+  bookingCart.push(selectedCar);
+
+  // Save data
+  localStorage.setItem("bookingCart", JSON.stringify(bookingCart));
+
+  
 }

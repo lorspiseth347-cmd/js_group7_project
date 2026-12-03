@@ -9,6 +9,7 @@ let product = Allcar.find((item) => item.id === id);
 // Get HTML element
 let detail = document.getElementById("productDetail");
 
+
 // Display product
 if (product) {
   detail.innerHTML = `
@@ -98,9 +99,7 @@ if (product) {
 
 
         <div class="container"> 
-      <a href="../home.html" class=" btn btn-secondary mt-2 w-10"
-      >Back</a
-    >
+    <button class=" btn btn-secondary mt-2 w-10" onclick="history.back()">Go Back</button>
   </div>
     <!-- Product Detail -->
     <div class="container detail-container">
@@ -122,7 +121,7 @@ if (product) {
             </div>
 
             <div>
-              <span class="badge bg-success">${product.available}</span>
+              <span class="badge bg-success">${product.available} available</span>
             </div>
           </div>
 
@@ -261,12 +260,12 @@ if (product) {
 
               <div class="mb-3">
                 <label class="form-label">Pick-up Date</label>
-                <input type="date" class="form-control" required />
+                <input type="date" id="pickupdate" class="form-control" required />
               </div>
 
               <div class="mb-3">
                 <label class="form-label">Return Date</label>
-                <input type="date" class="form-control" required />
+                <input type="date" id="returndate" class="form-control" required />
               </div>
 
               <div class="mb-3">
@@ -280,14 +279,17 @@ if (product) {
               </div>
 
               <div class="mb-3">
+              <h6 class="fw-bold justify-content-between d-flex">
+                <span> Total day :</span><span  id="totalday">0</span>
+              </h6>
                 <h6 class="fw-bold justify-content-between d-flex">
-                  <span> Booking price :</span><span> ${product.price}</span>
+                  <span> Booking price :</span><span>$ ${product.price}</span>
                 </h6>
                 <h6 class="fw-bold justify-content-between d-flex">
-                  <span>Insurance:</span> <span>$0</span>
+                  <span>Insurance:</span> <span>$ 0</span>
                 </h6>
                 <h6 class="fw-bold justify-content-between d-flex">
-                  <span>Total:</span> <span>${product.price}</span>
+                  <span>Total:</span> <span id="totalprice"><span>$</span> 0 </span>
                 </h6>
               </div>
 
@@ -316,3 +318,37 @@ if (product) {
 } else {
   detail.innerHTML = "<h3>Product not found!</h3>";
 }
+
+// Get HTML elements
+let pickupdate = document.getElementById("pickupdate");
+let returndate = document.getElementById("returndate");
+let totalday = document.getElementById("totalday");
+let totalprice = document.getElementById("totalprice");
+
+// Calculate rental days
+function calculateday() {
+
+    let pickup = new Date(pickupdate.value);
+    let returnday = new Date(returndate.value);
+
+    // Calculate difference
+    let count = returnday - pickup;
+
+    // Convert milliseconds to days
+    let days = count / (1000 * 60 * 60 * 24);
+
+    if (pickupdate.value && returndate.value && days > 0) {
+        totalday.innerHTML = days + " / days";
+        let price = days*product.price
+        totalprice.innerHTML = "$" + price
+
+    } else {
+        totalday.innerHTML = 0;
+    }
+
+
+}
+
+// Listen for date changes
+pickupdate.addEventListener("change", calculateday);
+returndate.addEventListener("change", calculateday);
