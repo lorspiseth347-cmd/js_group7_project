@@ -97,6 +97,8 @@ let AvatrCar = [
   },
 ];
 
+
+
 let bmwCar = [
   {
     id: 9,
@@ -488,9 +490,11 @@ let Allcar = [
     transmission: "Automatic",
     available: 2,
   },
+ 
 ];
 
-export default Allcar;
+export {Allcar,bmwCar,AvatrCar};
+
 
 let allCar = document.getElementById("allcar");
 
