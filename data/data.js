@@ -490,6 +490,8 @@ let Allcar = [
   },
 ];
 
+export default Allcar;
+
 let allCar = document.getElementById("allcar");
 
 if (allCar) {
