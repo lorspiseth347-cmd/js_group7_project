@@ -132,9 +132,11 @@
 
   <body>
     <div class="container-fluid bg-light">
-      <span class="container">
-        <a href="../home.html" class="btn btn-secondary mt-3">Back</a>
-      </span>
+      <div class="container p-2 mb-3 ">
+        <button onclick="history.back()" class="btn btn-secondary">
+        Go back
+        </button>
+      </div>
       <div class="container">
         <div class="row py-2">
           <div class="col-12 col-md-6 col-lg-6">
@@ -194,8 +196,8 @@
         </div>
         <form class="d-flex py-4 justify-content-between">
           <input class="form-control" type="search" placeholder="Search car" />
-          <div class="card">
-            <i class="bi bi-filter-left fs-2 px-3"></i>
+          <div class="">
+            <i class="bi bi-arrow-down-up fs-4 px-3"></i>
           </div>
         </form>
       </div>
