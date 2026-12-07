@@ -1,3 +1,4 @@
+// import { Allcar } from "../data/data.js";
 // Get ID from URL
 let params = new URLSearchParams(window.location.search);
 

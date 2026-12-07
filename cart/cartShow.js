@@ -1,3 +1,4 @@
+// import { Allcar } from "../data/data.js";
 let bookingCart = JSON.parse(localStorage.getItem("bookingCart")) || [];
 
 let cartContainer = document.getElementById("bookingCart");

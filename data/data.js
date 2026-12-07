@@ -493,7 +493,7 @@ let Allcar = [
  
 ];
 
-export {Allcar,bmwCar,AvatrCar};
+
 
 
 let allCar = document.getElementById("allcar");
@@ -592,3 +592,5 @@ function bookingCar(id) {
 
   
 }
+
+// export {Allcar,bmwCar,AvatrCar};
