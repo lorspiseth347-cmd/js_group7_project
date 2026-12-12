@@ -1093,127 +1093,133 @@
                     </div>
 
                     <div class="card-body px-4">
-                      <form>
-                        <!-- Car Image -->
-                        <div class="mb-2">
+                      <form id="addCarForm">
+                      <!-- Car Image -->
+                      <div class="mb-2">
+                        <label class="form-label fw-semibold">Car Image</label>
+
+                        <input
+                          type="file"
+                          class="form-control"
+                          id="carImage"
+                          accept="image/*"
+                          required
+                        />
+                      </div>
+
+                      <div class="row">
+                        <!-- Car Name -->
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label fw-semibold">Car Name</label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="carName"
+                            placeholder="Enter car name"
+                            required
+                          />
+                        </div>
+
+                        <!-- Brand -->
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label fw-semibold">Brand</label>
+
+                          <select class="form-select" id="carBrand" required>
+                            <option value="" selected disabled>Select brand</option>
+                            <option value="bmwCar">BMW</option>
+                            <option value="AvatrCar">AVATR</option>
+                          </select>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="col-md-6 mb-3">
                           <label class="form-label fw-semibold"
-                            >Car Image</label
+                            >Price / Day ($)</label
                           >
-                          <div
-                            class="border border-2 border-dashed rounded-3 p-4 text-center"
-                          >
-                            <i
-                              class="bi bi-cloud-arrow-up fs-1 text-primary"
-                            ></i>
-                            <p class="mb-1 fw-semibold">Upload car image</p>
-                            <small class="text-muted">PNG, JPG or JPEG</small>
-                            <input
-                              type="file"
-                              class="form-control mt-2"
-                              accept="image/*"
-                            />
-                          </div>
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="carPrice"
+                            required
+                          />
                         </div>
 
-                        <div class="row">
-                          <!-- Car Name -->
-                          <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold"
-                              >Car Name</label
-                            >
-                            <input
-                              type="text"
-                              class="form-control"
-                              placeholder="Enter car name"
-                            />
-                          </div>
-
-                          <!-- Brand -->
-                          <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">Brand</label>
-                            <select class="form-select">
-                              <option selected disabled>Select brand</option>
-                              <option>BMW</option>
-                              <option>AVATR</option>
-                              <option>Toyota</option>
-                              <option>Mercedes-Benz</option>
-                            </select>
-                          </div>
-
-                          <!-- Model -->
-                          <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">Model</label>
-                            <input
-                              type="text"
-                              class="form-control"
-                              placeholder="Enter model"
-                            />
-                          </div>
-
-                          <!-- Price -->
-                          <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold"
-                              >Price / Day ($)</label
-                            >
-                            <input
-                              type="number"
-                              class="form-control"
-                              placeholder="Enter price"
-                            />
-                          </div>
-
-                          <!-- Seats -->
-                          <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold">Seats</label>
-                            <input
-                              type="number"
-                              class="form-control"
-                              placeholder="Number of seats"
-                            />
-                          </div>
-
-                          <!-- Fuel -->
-                          <div class="col-md-6 mb-3">
-                            <label class="form-label fw-semibold"
-                              >Fuel Type</label
-                            >
-                            <select class="form-select">
-                              <option selected disabled>
-                                Select fuel type
-                              </option>
-                              <option>Electric</option>
-                              <option>Petrol</option>
-                              <option>Diesel</option>
-                              <option>Hybrid</option>
-                            </select>
-                          </div>
-
-                          <!-- Description -->
-                          <div class="col-12 mb-3">
-                            <label class="form-label fw-semibold"
-                              >Description</label
-                            >
-                            <textarea
-                              class="form-control"
-                              rows="3"
-                              placeholder="Write car description..."
-                            ></textarea>
-                          </div>
+                        <!-- Seats -->
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label fw-semibold">Seats</label>
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="carSeat"
+                            required
+                          />
                         </div>
 
-                        <!-- Buttons -->
-                        <div class="d-flex justify-content-end gap-2 mt-3">
-                          <button
-                            type="reset"
-                            class="btn btn-light border px-4"
-                          >
-                            Cancel
-                          </button>
-                          <button type="submit" class="btn btn-warning px-4">
-                            <i class="bi bi-plus-lg me-1"></i> Add Car
-                          </button>
+                        <!-- Fuel / Type -->
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label fw-semibold">Car Type</label>
+
+                          <select class="form-select" id="carType" required>
+                            <option value="" selected disabled>
+                              Select car type
+                            </option>
+                            <option>Electric Sedan</option>
+                            <option>Electric SUV</option>
+                            <option>Luxury Sedan</option>
+                            <option>Luxury SUV</option>
+                            <option>Luxury Coupe</option>
+                          </select>
                         </div>
-                      </form>
+
+                        <!-- Transmission -->
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label fw-semibold">Transmission</label>
+
+                          <select class="form-select" id="carTransmission" required>
+                            <option value="" selected disabled>
+                              Select transmission
+                            </option>
+                            <option>Automatic</option>
+                            <option>Manual</option>
+                          </select>
+                        </div>
+
+                        <!-- Available -->
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label fw-semibold">Available</label>
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="carAvailable"
+                            value="1"
+                            min="0"
+                            required
+                          />
+                        </div>
+
+                        <!-- Description -->
+                        <div class="col-12 mb-3">
+                          <label class="form-label fw-semibold">Description</label>
+
+                          <textarea
+                            class="form-control"
+                            id="carDescription"
+                            rows="3"
+                            required
+                          ></textarea>
+                        </div>
+                      </div>
+
+                      <div class="d-flex justify-content-end gap-2 mt-3">
+                        <button type="reset" class="btn btn-light border px-4">
+                          Cancel
+                        </button>
+
+                        <button type="submit" class="btn btn-warning px-4">
+                          <i class="bi bi-plus-lg me-1"></i> Add Car
+                        </button>
+                      </div>
+                    </form> 
                     </div>
                   </div>
                 </div>
@@ -1311,7 +1317,7 @@
                       <th>Car</th>
                       <th>Type</th>
                       <th>Rate / Day</th>
-                      <th>Total Bookings</th>
+                      <th>Available</th>
                       <th>Status</th>
                       <th></th>
                     </tr>
@@ -1319,6 +1325,208 @@
                   <tbody id="Avatrinfo">
                    
                   </tbody>
+
+                  <div class="modal fade" id="editCarModal" tabindex="-1" aria-hidden="true">
+                      <!-- Set max-width: 600px on modal-dialog for proper centering & mobile responsiveness -->
+                      <div class="modal-dialog modal-dialog-centered" style="max-width: 600px;">
+                        <div class="modal-content border-0 rounded-4 shadow-lg">
+                          
+                          <!-- Header -->
+                          <div class="modal-header border-bottom px-4 py-3">
+                            <div class="d-flex align-items-center gap-3">
+                              <div class="bg-warning-subtle text-warning-emphasis rounded-3 p-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
+                                <i class="bi bi-car-front-fill fs-5"></i>
+                              </div>
+                              <div>
+                                <h5 class="fw-bold mb-0">Edit Car Details</h5>
+                                <p class="text-muted small mb-0">Update vehicle specifications and availability.</p>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              class="btn-close"
+                              data-bs-dismiss="modal"
+                              aria-label="Close"
+                            ></button>
+                          </div>
+
+                          <!-- Body -->
+                          <div class="modal-body p-4">
+                            <form id="editCarForm">
+                              
+                              <!-- Section 1: Vehicle Media -->
+                              <div class="mb-4">
+                                <label class="form-label fw-semibold small text-uppercase text-muted mb-2">
+                                  Vehicle Image
+                                </label>
+                                <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3 border">
+                                  <!-- Preview Thumbnail -->
+                                  <img
+                                    id="editCarPreview"
+                                    src="https://placehold.co/100x70?text=Car"
+                                    alt="Current Car"
+                                    class="rounded-2 object-fit-cover border bg-white"
+                                    style="width: 90px; height: 64px;"
+                                  />
+                                  <div class="flex-grow-1">
+                                    <input
+                                      type="file"
+                                      class="form-control form-control-sm"
+                                      id="editCarImage"
+                                      accept="image/*"
+                                    />
+                                    <small class="text-muted d-block mt-1" style="font-size: 0.78rem;">
+                                      JPG, PNG or WebP. Leave empty to keep current image.
+                                    </small>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Section 2: Basic Information -->
+                              <div class="row g-3 mb-3">
+                                <!-- Car Name -->
+                                <div class="col-md-7">
+                                  <label for="editCarName" class="form-label fw-semibold small">Car Name</label>
+                                  <input
+                                    type="text"
+                                    class="form-control"
+                                    id="editCarName"
+                                    placeholder="e.g. BMW i4 M50"
+                                    required
+                                  />
+                                </div>
+
+                                <!-- Brand -->
+                                <div class="col-md-5">
+                                  <label for="editCarBrand" class="form-label fw-semibold small">Brand</label>
+                                  <select class="form-select" id="editCarBrand" required>
+                                    <option value="" disabled>Select brand</option>
+                                    <option value="bmwCar">BMW</option>
+                                    <option value="AvatrCar">AVATR</option>
+                                  </select>
+                                </div>
+                              </div>
+
+                              <!-- Section 3: Pricing & Capacity -->
+                              <div class="row g-3 mb-3">
+                                <!-- Price -->
+                                <div class="col-md-6">
+                                  <label for="editCarPrice" class="form-label fw-semibold small">Daily Rate</label>
+                                  <div class="input-group">
+                                    <span class="input-group-text bg-light text-muted">$</span>
+                                    <input
+                                      type="number"
+                                      class="form-control"
+                                      id="editCarPrice"
+                                      min="0"
+                                      placeholder="0.00"
+                                      required
+                                    />
+                                    <span class="input-group-text bg-light text-muted small">/ day</span>
+                                  </div>
+                                </div>
+
+                                <!-- Seats -->
+                                <div class="col-md-6">
+                                  <label for="editCarSeat" class="form-label fw-semibold small">Seating Capacity</label>
+                                  <div class="input-group">
+                                    <span class="input-group-text bg-light text-muted">
+                                      <i class="bi bi-people"></i>
+                                    </span>
+                                    <input
+                                      type="number"
+                                      class="form-control"
+                                      id="editCarSeat"
+                                      min="1"
+                                      max="15"
+                                      placeholder="5"
+                                      required
+                                    />
+                                    <span class="input-group-text bg-light text-muted small">Seats</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Section 4: Specifications (Balanced 3-Column Row) -->
+                              <div class="row g-3 mb-3">
+                                <!-- Car Type -->
+                                <div class="col-md-5">
+                                  <label for="editCarType" class="form-label fw-semibold small">Car Type</label>
+                                  <select class="form-select" id="editCarType" required>
+                                    <option value="" disabled>Select type</option>
+                                    <option>Electric Sedan</option>
+                                    <option>Electric SUV</option>
+                                    <option>Luxury Sedan</option>
+                                    <option>Luxury SUV</option>
+                                    <option>Luxury Coupe</option>
+                                    <option>Compact SUV</option>
+                                    <option>Luxury Electric Car</option>
+                                  </select>
+                                </div>
+
+                                <!-- Transmission -->
+                                <div class="col-md-4">
+                                  <label for="editCarTransmission" class="form-label fw-semibold small">Transmission</label>
+                                  <select class="form-select" id="editCarTransmission" required>
+                                    <option value="" disabled>Select</option>
+                                    <option>Automatic</option>
+                                    <option>Manual</option>
+                                  </select>
+                                </div>
+
+                                <!-- Available -->
+                                <div class="col-md-3">
+                                  <label for="editCarAvailable" class="form-label fw-semibold small">In Stock</label>
+                                  <input
+                                    type="number"
+                                    class="form-control"
+                                    id="editCarAvailable"
+                                    min="0"
+                                    placeholder="0"
+                                    required
+                                  />
+                                </div>
+                              </div>
+
+                              <!-- Section 5: Description -->
+                              <div class="mb-2">
+                                <label for="editCarDescription" class="form-label fw-semibold small">Description</label>
+                                <textarea
+                                  class="form-control"
+                                  id="editCarDescription"
+                                  rows="3"
+                                  placeholder="Highlight key features, range, interior comfort..."
+                                  required
+                                ></textarea>
+                              </div>
+
+                            </form>
+                          </div>
+
+                          <!-- Footer Buttons -->
+                          <div class="modal-footer bg-light border-top px-4 py-3 rounded-bottom-4">
+                            <button
+                              type="button"
+                              class="btn btn-outline-secondary px-4"
+                              data-bs-dismiss="modal"
+                            >
+                              Cancel
+                            </button>
+
+                            <!-- form="editCarForm" links this button to the form inside modal-body -->
+                            <button
+                              type="submit"
+                              form="editCarForm"
+                              class="btn btn-warning px-4 fw-semibold"
+                            >
+                              <i class="bi bi-check-lg me-1"></i> Save Changes
+                            </button>
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+
                 </table>
               </div>
             </div>
@@ -1337,7 +1545,7 @@
                       <th>Car</th>
                       <th>Type</th>
                       <th>Rate / Day</th>
-                      <th>Total Bookings</th>
+                      <th>Available</th>
                       <th>Status</th>
                       <th></th>
                     </tr>
@@ -1735,7 +1943,7 @@
 
 
     <script src="data/data.js"></script>
-    <script type="module"  src="dashboard/dashboard.js"></script>
+    <script  src="dashboard/dashboard.js"></script>
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"

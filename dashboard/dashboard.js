@@ -1,150 +1,236 @@
-// ---------------------------------------------------------------
-// STARTER DATA (only used the first time, to fill localStorage)
-// ---------------------------------------------------------------
-let defaultAvatr = [
-  { id: 1, name: "Avatr 12", price: 45, images: "../picture/avatar2.jpg",
-    description: "The Avatr 12 is a luxury electric sedan featuring futuristic design, advanced technology, and a comfortable interior.",
-    seat: 4, type: "Electric Sedan", transmission: "Automatic", available: 3 },
-  { id: 2, name: "Avatr 12", price: 45, images: "../picture/avatar3.jpg",
-    description: "The Avatr 12 combines modern luxury, intelligent driving technology, and excellent performance.",
-    seat: 4, type: "Electric Sedan", transmission: "Automatic", available: 2 },
-  { id: 3, name: "Avatr 06", price: 35, images: "../picture/avatar4.jpg",
-    description: "The Avatr 06 is a stylish electric sedan designed with modern technology, elegant styling, and comfortable seating.",
-    seat: 4, type: "Electric Sedan", transmission: "Automatic", available: 5 },
-  { id: 4, name: "Avatr 07", price: 30, images: "../picture/avatar5.jpg",
-    description: "The Avatr 07 is a premium electric SUV offering a spacious interior, modern technology, and a smooth driving experience.",
-    seat: 4, type: "Electric SUV", transmission: "Automatic", available: 5 },
-  { id: 5, name: "Avatr 07", price: 30, images: "../picture/avatar6.jpg",
-    description: "The Avatr 07 provides a comfortable driving experience with a modern exterior and advanced electric technology.",
-    seat: 4, type: "Electric SUV", transmission: "Automatic", available: 1 },
-  { id: 6, name: "Avatr 06", price: 25, images: "../picture/avatar8.jpg",
-    description: "The Avatr 06 offers a stylish design, intelligent features, and an enjoyable driving experience.",
-    seat: 4, type: "Electric Sedan", transmission: "Automatic", available: 2 },
-  { id: 7, name: "Avatr 06", price: 20, images: "../picture/avatar.webp",
-    description: "The Avatr 06 is an elegant electric sedan with a comfortable cabin and advanced driving technology.",
-    seat: 4, type: "Electric Sedan", transmission: "Automatic", available: 2 },
-  { id: 8, name: "Avatr Pro", price: 40, images: "../picture/avatar.jpg",
-    description: "A premium Avatr vehicle featuring modern styling, comfortable seating, and advanced technology.",
-    seat: 4, type: "Luxury Electric Car", transmission: "Automatic", available: 2 },
-];
+let addCarForm = document.getElementById("addCarForm");
 
-let defaultBmw = [
-  { id: 9, name: "BMW M850i xDrive", price: 65, images: "../picture/bmw2.jpg",
-    description: "The BMW M850i xDrive is a luxury sports car featuring powerful performance, elegant design, and advanced technology.",
-    seat: 4, type: "Luxury Coupe", transmission: "Automatic", available: 5 },
-  { id: 10, name: "BMW 7 Series", price: 60, images: "../picture/bmw4.jpg",
-    description: "The BMW 7 Series is a premium luxury sedan offering exceptional comfort, advanced technology, and elegant styling.",
-    seat: 4, type: "Luxury Sedan", transmission: "Automatic", available: 2 },
-  { id: 11, name: "BMW 5 Series", price: 62, images: "../picture/bmw5.jpg",
-    description: "The BMW 5 Series combines sporty performance, modern design, and comfort, making it perfect for business and travel.",
-    seat: 4, type: "Luxury Sedan", transmission: "Automatic", available: 2 },
-  { id: 12, name: "BMW X7", price: 50, images: "../picture/bmw6.jpg",
-    description: "The BMW X7 is a premium SUV with a spacious interior, powerful engine, and luxurious features for comfortable family journeys.",
-    seat: 4, type: "Luxury SUV", transmission: "Automatic", available: 3 },
-  { id: 13, name: "BMW X1", price: 70, images: "../picture/bmw7.jpg",
-    description: "The BMW X1 is a stylish compact SUV offering versatility, modern technology, and a comfortable driving experience.",
-    seat: 4, type: "Compact SUV", transmission: "Automatic", available: 2 },
-  { id: 15, name: "BMW X5", price: 60, images: "../picture/bmw9.jpg",
-    description: "The BMW X5 is a powerful luxury SUV featuring a sophisticated interior, impressive performance, and advanced driving technology.",
-    seat: 4, type: "Luxury SUV", transmission: "Automatic", available: 1 },
-];
+let carName = document.getElementById("carName");
+let carBrand = document.getElementById("carBrand");
+let carPrice = document.getElementById("carPrice");
+let carSeat = document.getElementById("carSeat");
+let carType = document.getElementById("carType");
+let carTransmission = document.getElementById("carTransmission");
+let carAvailable = document.getElementById("carAvailable");
+let carDescription = document.getElementById("carDescription");
+let carImage = document.getElementById("carImage");
 
-// ---------------------------------------------------------------
-// ALL CARS LIVE IN localStorage (key: "cars")
-// First visit: copy the starter data into it.
-// ---------------------------------------------------------------
-let Allcar = JSON.parse(localStorage.getItem("cars"));
+addCarForm.addEventListener("submit", function (e) {
+  e.preventDefault();
 
-if (!Allcar) {
-  Allcar = [
-    ...defaultAvatr.map((c) => ({ ...c, brand: "AVATR" })),
-    ...defaultBmw.map((c) => ({ ...c, brand: "BMW" })),
-  ];
-  localStorage.setItem("cars", JSON.stringify(Allcar));
-}
+  // Get selected brand
+  let key = carBrand.value;
 
-let AvatrCar = Allcar.filter((c) => c.brand === "AVATR");
-let bmwCar = Allcar.filter((c) => c.brand === "BMW");
+  // Retrieve existing cars
+  let cars = JSON.parse(localStorage.getItem(key)) || [];
 
-function saveCars() {
-  localStorage.setItem("cars", JSON.stringify(Allcar));
-}
+  // Get uploaded image
+  let file = carImage.files[0];
 
-// ---------------------------------------------------------------
-// ONE card template used by every page
-// ---------------------------------------------------------------
-function carCard(item) {
-  return `
-    <div class="col-12 col-md-4 col-lg-3 py-3">
-      <div class="card card1 item reveal position-relative">
-        <img src="${item.images}" class="card-img-top img-fluid" alt="${item.name}" />
-
-        <span class="bg-warning fw-bold badge" style="position: absolute; top: 10px; right: 10px">
-          ${item.available} Available
-        </span>
-
-        <div class="card-body">
-          <h5 class="card-title">${item.name}</h5>
-
-          <div class="col-12">
-            <span class="text-muted" style="font-size: 10px">
-              <i class="bi bi-person-add"></i> ${item.seat} Seats
-            </span>
-            <span class="text-muted ms-1" style="font-size: 10px">
-              <i class="bi bi-gear"></i> ${item.transmission}
-            </span>
-          </div>
-
-          <div class="col-12" style="position: relative">
-            <p class="price bg-success badge" style="position: absolute; left: -10px">
-              <span class="fw-bold">$${item.price}</span>/day
-            </p>
-          </div>
-
-          <hr class="mt-1" />
-
-          <div class="d-flex">
-            <a class="btn btn-outline-secondary fw-bold w-100" href="../detailCart/CarDetail.html?id=${item.id}">
-              View
-            </a>
-            <button
-              onclick="bookingCar(${item.id})"
-              type="button"
-              class="booking btn btn-warning w-100 fw-bold ms-2"
-              data-bs-toggle="modal"
-              data-bs-target="#successModal"
-            >
-              Booking
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>`;
-}
-
-function renderCars(elementId, cars) {
-  let box = document.getElementById(elementId);
-  if (box) box.innerHTML = cars.map(carCard).join("");
-}
-
-renderCars("avatr", AvatrCar);
-renderCars("showbmw", bmwCar);
-renderCars("allcar", Allcar);
-
-// ---------------------------------------------------------------
-// Booking (saves selected car into bookingCart)
-// ---------------------------------------------------------------
-function bookingCar(id) {
-  let selectedCar = Allcar.find((car) => car.id === id);
-
-  if (!selectedCar) {
-    console.log("Car not found!");
+  if (!file) {
+    alert("Please select a car image!");
     return;
   }
 
-  let bookingCart = JSON.parse(localStorage.getItem("bookingCart")) || [];
-  bookingCart.push(selectedCar);
-  localStorage.setItem("bookingCart", JSON.stringify(bookingCart));
+  // Create FileReader
+  let reader = new FileReader();
+
+  // Wait until image is converted
+  reader.onload = function () {
+    // Create new car object
+    let newCar = {
+      id: Date.now(),
+
+      name: carName.value,
+
+      price: Number(carPrice.value),
+
+      images: reader.result,
+
+      description: carDescription.value,
+
+      seat: Number(carSeat.value),
+
+      type: carType.value,
+
+      transmission: carTransmission.value,
+
+      available: Number(carAvailable.value),
+    };
+
+    // Add new car
+    cars.push(newCar);
+
+    // Save updated data
+    localStorage.setItem(key, JSON.stringify(cars));
+
+    alert("Car added successfully!");
+
+    // Reset form
+    addCarForm.reset();
+  };
+
+  // Convert image to Base64
+  reader.readAsDataURL(file);
+});
+
+// =============Edit==================
+
+let avatr1 = JSON.parse(localStorage.getItem("AvatrCar")) || [];
+let bmw1 = JSON.parse(localStorage.getItem("bmwCar")) || [];
+
+function showListAvatr(cars, containerId, key) {
+  let containerCar = document.getElementById(containerId);
+
+  if (!containerCar) return;
+
+  containerCar.innerHTML = "";
+
+  cars.forEach((car) => {
+    containerCar.innerHTML += `
+      <tr>
+        <td><strong>${car.name}</strong></td>
+        <td>${car.type}</td>
+        <td>$${car.price}</td>
+        <td>${car.available}</td>
+        <td>
+          <span class="status confirmed">
+            ${car.available > 0 ? "Available" : "Unavailable"}
+          </span>
+        </td>
+        <td>
+          <button
+            class="btn btn-sm btn-outline-primary"
+            onclick="editCar('${key}', '${car.id}')"
+            data-bs-toggle="modal"
+            data-bs-target="#editCarModal">
+            <i class="bi bi-pencil-square"></i>
+          </button>
+          <button
+            class="btn btn-sm btn-outline-danger ms-3"
+            onclick="deleteCar('${key}', '${car.id}')">
+            <i class="bi bi-trash3"></i>
+          </button> 
+        </td>
+      </tr>
+    `;
+  });
 }
 
-// export {Allcar,bmwCar,AvatrCar};
+showListAvatr(avatr1, "Avatrinfo", "AvatrCar");
+showListAvatr(bmw1, "bmwinfo", "bmwCar");
+
+let editingCar = null;
+
+function editCar(key, id) {
+  let cars = JSON.parse(localStorage.getItem(key)) || [];
+
+  // let car = cars.find((item) => item.id === id);
+  let car = cars.find((item) => String(item.id) === String(id));
+
+  if (!car) return;
+
+  // Remember which car we are editing
+  editingCar = {
+    key: key,
+    id: id,
+  };
+
+  // Put car information into the modal
+  document.getElementById("editCarName").value = car.name;
+  document.getElementById("editCarBrand").value = key;
+  document.getElementById("editCarPrice").value = car.price;
+  document.getElementById("editCarSeat").value = car.seat;
+  document.getElementById("editCarType").value = car.type;
+  document.getElementById("editCarTransmission").value = car.transmission;
+  document.getElementById("editCarAvailable").value = car.available;
+  document.getElementById("editCarDescription").value = car.description;
+
+  // Display current image
+  document.getElementById("editCarPreview").src = car.images;
+}
+
+document.getElementById("editCarForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  if (!editingCar) return;
+
+  let key = editingCar.key;
+
+  let cars = JSON.parse(localStorage.getItem(key)) || [];
+
+  let index = cars.findIndex((car) => String(car.id) === String(editingCar.id));
+  // let index = cars.findIndex((car) => car.id === editingCar.id);
+
+  if (index === -1) return;
+
+  let imageFile = document.getElementById("editCarImage").files[0];
+
+  function updateCar(image) {
+    cars[index] = {
+      ...cars[index],
+
+      name: document.getElementById("editCarName").value,
+      price: Number(document.getElementById("editCarPrice").value),
+      images: image,
+      seat: Number(document.getElementById("editCarSeat").value),
+      type: document.getElementById("editCarType").value,
+      transmission: document.getElementById("editCarTransmission").value,
+      available: Number(document.getElementById("editCarAvailable").value),
+      description: document.getElementById("editCarDescription").value,
+    };
+
+    // Save updated car
+    localStorage.setItem(key, JSON.stringify(cars));
+
+    // Clear selected car
+    editingCar = null;
+
+    // Refresh both tables
+    let updatedAvatr = JSON.parse(localStorage.getItem("AvatrCar")) || [];
+    let updatedBmw = JSON.parse(localStorage.getItem("bmwCar")) || [];
+
+    showListAvatr(updatedAvatr, "Avatrinfo", "AvatrCar");
+    showListAvatr(updatedBmw, "bmwinfo", "bmwCar");
+
+    // Close modal
+    let modalElement = document.getElementById("editCarModal");
+    let modal = bootstrap.Modal.getInstance(modalElement);
+
+    if (modal) modal.hide();
+
+    // Reset form
+    document.getElementById("editCarForm").reset();
+
+    alert("Car updated successfully!");
+  }
+
+  if (imageFile) {
+    let reader = new FileReader();
+
+    reader.onload = function () {
+      updateCar(reader.result);
+    };
+
+    reader.readAsDataURL(imageFile);
+  } else {
+    updateCar(cars[index].images);
+  }
+});
+
+// =================delete==================
+
+function deleteCar(key, id) {
+  // Get existing cars from localStorage
+  let cars = JSON.parse(localStorage.getItem(key)) || [];
+
+  // Remove the selected car
+  let updatedCars = cars.filter((car) => String(car.id) !== String(id));
+
+  // Save updated data
+  localStorage.setItem(key, JSON.stringify(updatedCars));
+
+  // Refresh both tables
+  let updatedAvatr = JSON.parse(localStorage.getItem("AvatrCar")) || [];
+  let updatedBmw = JSON.parse(localStorage.getItem("bmwCar")) || [];
+
+  showListAvatr(updatedAvatr, "Avatrinfo", "AvatrCar");
+  showListAvatr(updatedBmw, "bmwinfo", "bmwCar");
+
+  alert("Car deleted successfully!");
+} 

@@ -1,14 +1,20 @@
-// import { Allcar } from "../data/data.js";
-// Get ID from URL
+
+let avatr1 = JSON.parse(localStorage.getItem("AvatrCar")) || [];
+
+let bmw1 = JSON.parse(localStorage.getItem("bmwCar")) || [];
+
 let params = new URLSearchParams(window.location.search);
 
 let id = Number(params.get("id"));
 
 // Find car
-let product = Allcar.find((item) => item.id === id);
+let Allcar = [...avatr1, ...bmw1]
+let product = Allcar.find((car) => car.id === id);
 
 // Get HTML element
 let detail = document.getElementById("productDetail");
+
+
 
 // Display product
 if (product) {

@@ -174,16 +174,32 @@ let bmwCar = [
   },
 ];
 
-let avatrA = document.getElementById("avatr");
+// Save data only if it doesn't exist
+if (!localStorage.getItem("AvatrCar")) {
+  localStorage.setItem("AvatrCar", JSON.stringify(AvatrCar));
+}
+if (!localStorage.getItem("bmwCar")) {
+  localStorage.setItem("bmwCar", JSON.stringify(bmwCar));
+}
 
-if (avatrA) {
-  for (let item of AvatrCar) {
-    let cart = `
-      <div class="col-12 col-md-4 col-lg-3 py-3">
+// Retrieve data
+let avatr = JSON.parse(localStorage.getItem("AvatrCar")) || [];
+
+let bmw = JSON.parse(localStorage.getItem("bmwCar")) || [];
+let allcar = [...avatr, ...bmw]
+
+function cardShow(car, containerId){
+    let container = document.getElementById(containerId)
+    if(!container) return;
+    container.innerHTML = ""
+
+    car.forEach((car) =>{
+      container.innerHTML += `
+          <div class="col-12 col-md-4 col-lg-3 py-3">
             <div class="card card1 item reveal position-relative">
               <img
 
-                src="${item.images}"
+                src="${car.images}"
                 class="card-img-top img-fluid"
                 alt="BMW M850i xDrive"
               />
@@ -193,11 +209,11 @@ if (avatrA) {
                 class="bg-warning fw-bold badge"
                 style="position: absolute; top: 10px; right: 10px"
               >
-                ${item.available} Available
+                ${car.available} Available
               </span>
 
               <div class="card-body">
-                <h5 class="card-title">${item.name}</h5>
+                <h5 class="card-title">${car.name}</h5>
 
                 <!-- Car Information -->
                 <div class="col-12">
@@ -218,7 +234,7 @@ if (avatrA) {
                     class="price bg-success badge"
                     style="position: absolute; left: -10px"
                   >
-                    <span class="fw-bold">$${item.price}</span>/day
+                    <span class="fw-bold">$${car.price}</span>/day
                   </p>
                 </div>
 
@@ -226,12 +242,12 @@ if (avatrA) {
 
                 <!-- Buttons -->
                 <div class="d-flex">
-                  <a class="btn btn-outline-secondary fw-bold w-100" href="../detailCart/CarDetail.html?id=${item.id}">
+                  <a class="btn btn-outline-secondary fw-bold w-100" href="../detailCart/CarDetail.html?id=${car.id}">
                     View
                   </a>
 
                   <button
-                    onclick="bookingCar(${item.id})"
+                    onclick="bookingCar(${car.id})"
                     type="button"
                     class="booking btn btn-warning w-100 fw-bold ms-2"
                     data-bs-toggle="modal"
@@ -243,165 +259,14 @@ if (avatrA) {
               </div>
             </div>
           </div>
-  `;
-    avatrA.innerHTML += cart;
-  }
+      `
+    } )
+
 }
+cardShow(bmw, "showbmw")
+cardShow(avatr, "showavatr")
+cardShow(allcar, "allcar")
 
-let bmwA = document.getElementById("showbmw");
-if (bmwA) {
-  for (let item of bmwCar) {
-    let cart1 = `
-           <div class="col-12 col-md-4 col-lg-3 py-3">
-            <div class="card card1 item reveal position-relative">
-              <img
-            
-                src="${item.images}"
-                class="card-img-top img-fluid"
-                alt="BMW M850i xDrive"
-              />
-
-              <!-- Available Badge -->
-              <span
-                class="bg-warning fw-bold badge"
-                style="position: absolute; top: 10px; right: 10px"
-              >
-                ${item.available} Available
-              </span>
-
-              <div class="card-body">
-                <h5 class="card-title">${item.name}</h5>
-
-                <!-- Car Information -->
-                <div class="col-12">
-                  <span class="text-muted" style="font-size: 10px">
-                    <i class="bi bi-person-add"></i>
-                    4 Seats
-                  </span>
-
-                  <span class="text-muted ms-1" style="font-size: 10px">
-                    <i class="bi bi-gear"></i>
-                    Automatic
-                  </span>
-                </div>
-
-                <!-- Price -->
-                <div class="col-12" style="position: relative">
-                  <p
-                    class="price bg-success badge"
-                    style="position: absolute; left: -10px"
-                  >
-                    <span class="fw-bold">$${item.price}</span>/day
-                  </p>
-                </div>
-
-                <hr class="mt-1" />
-
-                <!-- Buttons -->
-                <div class="d-flex">
-                  <a class="btn btn-outline-secondary fw-bold w-100" href="../detailCart/CarDetail.html?id=${item.id}">
-                    View
-                  </a>
-
-                  <button
-                     onclick="bookingCar(${item.id})"
-                    type="button"
-                    class="booking btn btn-warning w-100 fw-bold ms-2"
-                    data-bs-toggle="modal"
-                    data-bs-target="#successModal"
-                  >
-                    Booking
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-  `;
-    bmwA.innerHTML += cart1;
-  }
-}
-
-let Allcar = [
- ...AvatrCar,...bmwCar
- 
-];
-
-
-
-
-let allCar = document.getElementById("allcar");
-
-if (allCar) {
-  for (let item of Allcar) {
-    let cart2 = `
-        <div class="col-12 col-md-4 col-lg-3 py-3">
-            <div class="card card1 item reveal position-relative">
-              <img
-            
-                src="${item.images}"
-                class="card-img-top img-fluid"
-                alt="BMW M850i xDrive"
-              />
-
-              <!-- Available Badge -->
-              <span
-                class="bg-warning fw-bold badge"
-                style="position: absolute; top: 10px; right: 10px"
-              >
-                5 Available
-              </span>
-
-              <div class="card-body">
-                <h5 class="card-title">${item.name}</h5>
-
-                <!-- Car Information -->
-                <div class="col-12">
-                  <span class="text-muted" style="font-size: 10px">
-                    <i class="bi bi-person-add"></i>
-                    4 Seats
-                  </span>
-
-                  <span class="text-muted ms-1" style="font-size: 10px">
-                    <i class="bi bi-gear"></i>
-                    Automatic
-                  </span>
-                </div>
-
-                <!-- Price -->
-                <div class="col-12" style="position: relative">
-                  <p
-                    class="price bg-success badge"
-                    style="position: absolute; left: -10px"
-                  >
-                    <span class="fw-bold">$${item.price}</span>/day
-                  </p>
-                </div>
-
-                <hr class="mt-1" />
-
-                <!-- Buttons -->
-                <div class="d-flex">
-                  <a class="btn btn-outline-secondary fw-bold w-100"   href="../detailCart/CarDetail.html?id=${item.id}">
-                    View
-                  </a>
-
-                  <button
-                    onclick="bookingCar(${item.id})"
-                    type="button"
-                    class="booking btn btn-warning w-100 fw-bold ms-2"
-                    data-bs-toggle="modal"
-                    data-bs-target="#successModal"
-                  >
-                    Booking
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-    `;
-    allCar.innerHTML += cart2;
-  }
-}
 
 function bookingCar(id) {
   // Find selected car
@@ -426,4 +291,6 @@ function bookingCar(id) {
   
 }
 
-// export {Allcar,bmwCar,AvatrCar};
+
+
+
