@@ -233,4 +233,31 @@ function deleteCar(key, id) {
   showListAvatr(updatedBmw, "bmwinfo", "bmwCar");
 
   alert("Car deleted successfully!");
-} 
+}
+
+let customerlist = JSON.parse(localStorage.getItem("customer")) || [];
+
+function customerShow() {
+  let customershow = document.getElementById("customerinfo");
+
+  customershow.innerHTML = "";
+
+  customerlist.forEach((customerShow) => {
+    customershow.innerHTML += `
+                    <tr>
+                      <td>
+                        <div class="customer">
+                          <img src="https://i.pravatar.cc/100?img=11" /><span
+                            >${customerShow.name}</span
+                          >
+                        </div>
+                      </td>
+                      <td>${customerShow.email}</td>
+                      <td>${customerShow.phone}</td>
+                      <td>1</td>
+                      <td>Jan 12, 2026</td>
+                    </tr>
+    `;
+  });
+}
+customerShow();

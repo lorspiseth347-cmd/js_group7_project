@@ -97,8 +97,6 @@ let AvatrCar = [
   },
 ];
 
-
-
 let bmwCar = [
   {
     id: 9,
@@ -174,6 +172,36 @@ let bmwCar = [
   },
 ];
 
+// ==================customer===================
+
+let customer = [
+  {
+    id: 1001,
+    name: "Try Dana",
+    email: "trydana12@gmail.com",
+    phone: "0987896898",
+    address: "Phnom Penh",
+  },
+  {
+    id: 1002,
+    name: "The Weekend",
+    email: "theweekend@gmail.com",
+    phone: "028896898",
+    address: "Phnom Penh",
+  },
+  {
+    id: 1003,
+    name: "NO dara",
+    email: "data@gmail.com",
+    phone: "028809788",
+    address: "Phnom Penh",
+  },
+];
+
+if (!localStorage.getItem("customer")) {
+  localStorage.setItem("customer", JSON.stringify(customer));
+}
+
 // Save data only if it doesn't exist
 if (!localStorage.getItem("AvatrCar")) {
   localStorage.setItem("AvatrCar", JSON.stringify(AvatrCar));
@@ -186,15 +214,15 @@ if (!localStorage.getItem("bmwCar")) {
 let avatr = JSON.parse(localStorage.getItem("AvatrCar")) || [];
 
 let bmw = JSON.parse(localStorage.getItem("bmwCar")) || [];
-let allcar = [...avatr, ...bmw]
+let allcar = [...avatr, ...bmw];
 
-function cardShow(car, containerId){
-    let container = document.getElementById(containerId)
-    if(!container) return;
-    container.innerHTML = ""
+function cardShow(car, containerId) {
+  let container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = "";
 
-    car.forEach((car) =>{
-      container.innerHTML += `
+  car.forEach((car) => {
+    container.innerHTML += `
           <div class="col-12 col-md-4 col-lg-3 py-3">
             <div class="card card1 item reveal position-relative">
               <img
@@ -259,19 +287,16 @@ function cardShow(car, containerId){
               </div>
             </div>
           </div>
-      `
-    } )
-
+      `;
+  });
 }
-cardShow(bmw, "showbmw")
-cardShow(avatr, "showavatr")
-cardShow(allcar, "allcar")
-
+cardShow(bmw, "showbmw");
+cardShow(avatr, "showavatr");
+cardShow(allcar, "allcar");
 
 function bookingCar(id) {
   // Find selected car
   let selectedCar = Allcar.find((car) => car.id === id);
-
 
   // Check whether car exists
   if (!selectedCar) {
@@ -287,10 +312,4 @@ function bookingCar(id) {
 
   // Save data
   localStorage.setItem("bookingCart", JSON.stringify(bookingCart));
-
-  
 }
-
-
-
-
