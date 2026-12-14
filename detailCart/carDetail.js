@@ -332,7 +332,7 @@ if (product) {
 let getName = document.getElementById("getName");
 let getEmail = document.getElementById("getEmail");
 let getPhone = document.getElementById("getPhone");
-let getAddress = document.getElementById("getAddress")
+let getAddress = document.getElementById("getAddress");
 let pickupdate = document.getElementById("pickupdate");
 let returndate = document.getElementById("returndate");
 let totalday = document.getElementById("totalday");
@@ -379,12 +379,10 @@ function bookingCar(id) {
     return;
   }
 
-  // Calculate days
   let pickup = new Date(pickupdate.value);
   let returnday = new Date(returndate.value);
 
   let count = returnday - pickup;
-
   let days = count / (1000 * 60 * 60 * 24);
 
   if (days <= 0) {
@@ -396,32 +394,62 @@ function bookingCar(id) {
   let fullname = getName.value;
   let email = getEmail.value;
   let phone = getPhone.value;
-  let address = getAddress.value
+  let address = getAddress.value;
 
-  // Get existing booking
+  // Get existing booking cart
   let bookingCart = JSON.parse(localStorage.getItem("bookingCart")) || [];
 
-  // Create booking object
+  // Create booking data
   let bookingData = {
     ...selectedCar,
-
-    // Customer information
-    name1: fullname,
+    nameCustomer: fullname,
     email: email,
     phone: phone,
     address: address,
-
-    // Rental information
     pickupDate: pickupdate.value,
     returnDate: returndate.value,
     totalDays: days,
     totalPrice: days * selectedCar.price,
+    id: Date.now(),
   };
 
-  // Save booking
+  // Get existing customer information
+  // let bookingInfo = JSON.parse(localStorage.getItem("bookingInfo")) || [];
+
+  // Create customer information
+  // let customer = {
+  //   name: fullname,
+  //   email: email,
+  //   phone: phone,
+  //   address: address,
+  //   id: Date.now(),
+  // };
+
+  // Save data into arrays
   bookingCart.push(bookingData);
 
+  // Get existing customer data
+  let customer = JSON.parse(localStorage.getItem("customer")) || [];
+
+  // Create booking information
+  let bookingInfo = {
+    id: Date.now(),
+    name: fullname,
+    email: email,
+    phone: phone,
+    address: address,
+  };
+
+  // Push bookingInfo into customer array
+  customer.push(bookingInfo);
+
+  // Save updated customer array
+  localStorage.setItem("customer", JSON.stringify(customer));
+
+  // Store in localStorage
   localStorage.setItem("bookingCart", JSON.stringify(bookingCart));
+  localStorage.setItem("bookingInfo", JSON.stringify(bookingInfo));
 
   console.log("Booking saved:", bookingData);
+  console.log("Customer saved:", customer);
 }

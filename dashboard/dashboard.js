@@ -250,7 +250,7 @@ function customerShow() {
                       <td>
                         <div class="customer">
                           <img src="https://i.pravatar.cc/100?img=11" /><span
-                            >${customerShow.nane}</span
+                            >${customerShow.name}</span
                           >
                         </div>
                       </td>
@@ -263,3 +263,36 @@ function customerShow() {
   });
 }
 customerShow();
+
+
+let bookingList = JSON.parse(localStorage.getItem("bookingCart")) || []
+function bookingShow(){
+  let showBooking = document.getElementById("bookingShow")
+
+  showBooking.innerHTML = "";
+
+  bookingList.forEach((showbook) =>{
+    showBooking.innerHTML += `
+                    <tr data-status="confirmed">
+                      <td>#1048</td>
+                      <td>
+                        <div class="customer">
+                          <img src="https://i.pravatar.cc/100?img=11" /><span
+                            >${showbook.nameCustomer}</span
+                          >
+                        </div>
+                      </td>
+                      <td>${showbook.name}</td>
+                      <td>${showbook.pickupDate}</td>
+                      <td>${showbook.totalDays}</td>
+                      <td>$${showbook.totalPrice}</td>
+                      <td><span class="status confirmed">Confirmed</span></td>
+                      <td>
+                        <i class="bi bi-pencil-square"></i>
+                        <i class="bi bi-trash3 ms-2"></i>
+                      </td>
+                    </tr>
+    `
+  })
+}
+bookingShow()
