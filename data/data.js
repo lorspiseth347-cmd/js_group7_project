@@ -273,16 +273,11 @@ function cardShow(car, containerId) {
                   <a class="btn btn-outline-secondary fw-bold w-100" href="../detailCart/CarDetail.html?id=${car.id}">
                     View
                   </a>
-
-                  <button
-                    onclick="bookingCar(${car.id})"
-                    type="button"
-                    class="booking btn btn-warning w-100 fw-bold ms-2"
-                    data-bs-toggle="modal"
-                    data-bs-target="#successModal"
-                  >
+                  <a class="booking btn btn-warning w-100 fw-bold ms-2" href="../detailCart/CarDetail.html?id=${car.id}">
                     Booking
-                  </button>
+                  </a>
+
+               
                 </div>
               </div>
             </div>
@@ -313,3 +308,4 @@ function bookingCar(id) {
   // Save data
   localStorage.setItem("bookingCart", JSON.stringify(bookingCart));
 }
+

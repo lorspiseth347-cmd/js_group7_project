@@ -1,4 +1,3 @@
-
 let avatr1 = JSON.parse(localStorage.getItem("AvatrCar")) || [];
 
 let bmw1 = JSON.parse(localStorage.getItem("bmwCar")) || [];
@@ -8,13 +7,11 @@ let params = new URLSearchParams(window.location.search);
 let id = Number(params.get("id"));
 
 // Find car
-let Allcar = [...avatr1, ...bmw1]
+let Allcar = [...avatr1, ...bmw1];
 let product = Allcar.find((car) => car.id === id);
 
 // Get HTML element
 let detail = document.getElementById("productDetail");
-
-
 
 // Display product
 if (product) {
@@ -237,6 +234,7 @@ if (product) {
               <div class="mb-3">
                 <label class="form-label">Full Name</label>
                 <input
+                id="getName"
                   type="text"
                   class="form-control"
                   placeholder="Enter your name"
@@ -247,6 +245,7 @@ if (product) {
               <div class="mb-3">
                 <label class="form-label">Email Address</label>
                 <input
+                id="getEmail"
                   type="email"
                   class="form-control"
                   placeholder="Enter your email"
@@ -257,6 +256,7 @@ if (product) {
               <div class="mb-3">
                 <label class="form-label">Phone Number</label>
                 <input
+                id="getPhone"
                   type="tel"
                   class="form-control"
                   placeholder="Enter phone number"
@@ -276,7 +276,7 @@ if (product) {
 
               <div class="mb-3">
                 <label class="form-label">Pick-up Location</label>
-                <select class="form-select" required>
+                <select class="form-select" id="getAddress" required>
                   <option value="">Choose location</option>
                   <option>Phnom Penh</option>
                   <option>Siem Reap</option>
@@ -328,12 +328,16 @@ if (product) {
 }
 
 // Get HTML elements
+
+let getName = document.getElementById("getName");
+let getEmail = document.getElementById("getEmail");
+let getPhone = document.getElementById("getPhone");
+let getAddress = document.getElementById("getAddress")
 let pickupdate = document.getElementById("pickupdate");
 let returndate = document.getElementById("returndate");
 let totalday = document.getElementById("totalday");
 let totaldayIncart = document.getElementById("totaldayIncart");
 let totalprice = document.getElementById("totalprice");
-
 
 // Calculate rental days
 function calculateday() {
@@ -350,7 +354,7 @@ function calculateday() {
     totalday.innerHTML = days + " / days";
     let price = days * product.price;
     totalprice.innerHTML = "$" + price;
-    totaldayIncart.innerHTML = days + " / days"
+    totaldayIncart.innerHTML = days + " / days";
   } else {
     totalday.innerHTML = 0;
   }
@@ -361,7 +365,6 @@ pickupdate.addEventListener("change", calculateday);
 returndate.addEventListener("change", calculateday);
 
 function bookingCar(id) {
-
   // Find selected car
   let selectedCar = Allcar.find((car) => car.id === id);
 
@@ -389,26 +392,36 @@ function bookingCar(id) {
     return;
   }
 
+  // Get customer information
+  let fullname = getName.value;
+  let email = getEmail.value;
+  let phone = getPhone.value;
+  let address = getAddress.value
+
   // Get existing booking
-  let bookingCart = JSON.parse(
-    localStorage.getItem("bookingCart")
-  ) || [];
+  let bookingCart = JSON.parse(localStorage.getItem("bookingCart")) || [];
 
   // Create booking object
   let bookingData = {
     ...selectedCar,
+
+    // Customer information
+    name1: fullname,
+    email: email,
+    phone: phone,
+    address: address,
+
+    // Rental information
     pickupDate: pickupdate.value,
     returnDate: returndate.value,
-    totalDays: days
+    totalDays: days,
+    totalPrice: days * selectedCar.price,
   };
 
   // Save booking
   bookingCart.push(bookingData);
 
-  localStorage.setItem(
-    "bookingCart",
-    JSON.stringify(bookingCart)
-  );
+  localStorage.setItem("bookingCart", JSON.stringify(bookingCart));
 
   console.log("Booking saved:", bookingData);
 }

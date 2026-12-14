@@ -235,6 +235,8 @@ function deleteCar(key, id) {
   alert("Car deleted successfully!");
 }
 
+
+
 let customerlist = JSON.parse(localStorage.getItem("customer")) || [];
 
 function customerShow() {
@@ -248,7 +250,7 @@ function customerShow() {
                       <td>
                         <div class="customer">
                           <img src="https://i.pravatar.cc/100?img=11" /><span
-                            >${customerShow.name}</span
+                            >${customerShow.nane}</span
                           >
                         </div>
                       </td>
