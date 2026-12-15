@@ -139,7 +139,66 @@
       aria-labelledby="bookingCartLabel"
     >
       <!-- Header -->
+<<<<<<< HEAD
       <div id="bookingCart"></div>
+=======
+      <div class="offcanvas-header border-bottom px-4 py-4">
+        <div>
+          <h4 class="fw-bold mb-1" id="bookingCartLabel">My Bookings</h4>
+
+          <p class="text-secondary mb-0">See what you have already booked</p>
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <!-- Cart Body -->
+      <div class="offcanvas-body p-4">
+        <div id="cartItems">
+          <!-- Car Item 1 -->
+          <div class="booking-item">
+            <!-- Car Image -->
+            <img src="picture/bmw4.jpg" alt="BMW X7" />
+
+            <!-- Car Information -->
+            <div class="car-info">
+              <h5 class="text-center fw-bold">BMW X7</h5>
+
+              <!-- Pick-up and Return Date -->
+              <div class="date-info">
+                <p><strong>Pick-up:</strong> 15 Nov 2026</p>
+
+                <p><strong>Return:</strong> 18 Nov 2026</p>
+              </div>
+            </div>
+
+            <!-- Delete Button -->
+            <button
+              type="button"
+              class="delete-btn"
+              onclick="removeBooking(this)"
+              aria-label="Remove booking"
+            >
+              <i class="bi bi-trash3"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Empty Cart -->
+        <div id="emptyCart" class="empty-cart d-none">
+          <i class="bi bi-car-front"></i>
+
+          <h5>No bookings yet!</h5>
+
+          <p class="text-secondary">Your booked cars will appear here.</p>
+        </div>
+      </div>
+>>>>>>> origin/main
     </div>
 
     <div
