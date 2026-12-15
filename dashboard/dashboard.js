@@ -257,7 +257,7 @@ function customerShow() {
                       <td>${customerShow.email}</td>
                       <td>${customerShow.phone}</td>
                       <td>1</td>
-                      <td>Jan 12, 2026</td>
+                       <td><span class="status confirmed">Confirmed</span></td>
                     </tr>
     `;
   });
@@ -265,27 +265,31 @@ function customerShow() {
 customerShow();
 
 
-let bookingList = JSON.parse(localStorage.getItem("bookingCart")) || []
-function bookingShow(){
-  let showBooking = document.getElementById("bookingShow")
 
-  showBooking.innerHTML = "";
+let getBooking = JSON.parse(localStorage.getItem("bookingCart")) || [] 
 
-  bookingList.forEach((showbook) =>{
-    showBooking.innerHTML += `
+function bookingShowTable(){
+
+  // let getBooking = JSON.parse(localStorage.getItem("bookingCart")) || [] 
+  let BookingShowList = document.getElementById("bookingShowList")
+
+  BookingShowList.innerHTML = "";
+
+  getBooking.forEach((booking) =>{
+    BookingShowList.innerHTML += `
                     <tr data-status="confirmed">
                       <td>#1048</td>
                       <td>
                         <div class="customer">
                           <img src="https://i.pravatar.cc/100?img=11" /><span
-                            >${showbook.nameCustomer}</span
+                            >${booking.nameCustomer}</span
                           >
                         </div>
                       </td>
-                      <td>${showbook.name}</td>
-                      <td>${showbook.pickupDate}</td>
-                      <td>${showbook.totalDays}</td>
-                      <td>$${showbook.totalPrice}</td>
+                      <td>${booking.name}</td>
+                      <td>${booking.pickupDate}</td>
+                      <td>${booking.totalDays}</td>
+                      <td>$${booking.totalPrice}</td>
                       <td><span class="status confirmed">Confirmed</span></td>
                       <td>
                         <i class="bi bi-pencil-square"></i>
@@ -295,4 +299,6 @@ function bookingShow(){
     `
   })
 }
-bookingShow()
+bookingShowTable()
+
+

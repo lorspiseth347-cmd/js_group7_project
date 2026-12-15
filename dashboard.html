@@ -888,7 +888,7 @@
                     <i class="bi bi-calendar-check"></i>
                   </div>
                   <p>Total Bookings</p>
-                  <h3>2</h3>
+                  <h3 id="totalBookingShow">0</h3>
                   <small>All reservations</small>
                 </div>
               </div>
@@ -1026,33 +1026,8 @@
                       <th>Status</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <div class="customer">
-                          <img src="https://i.pravatar.cc/100?img=11" /><span
-                            >John Smith</span
-                          >
-                        </div>
-                      </td>
-                      <td>AVATR 12</td>
-                      <td>Nov 15, 2026</td>
-                      <td>$240</td>
-                      <td><span class="status confirmed">Confirmed</span></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <div class="customer">
-                          <img src="https://i.pravatar.cc/100?img=12" /><span
-                            >David Wilson</span
-                          >
-                        </div>
-                      </td>
-                      <td>BMW 5 Series</td>
-                      <td>Nov 14, 2026</td>
-                      <td>$450</td>
-                      <td><span class="status confirmed">Confirmed</span></td>
-                    </tr>
+                  <tbody id="bookingShow">
+                    
                   </tbody>
                 </table>
               </div>
@@ -1605,46 +1580,8 @@
                       <th></th>
                     </tr>
                   </thead>
-                  <tbody id="bookingShow">
-                    <!-- <tr data-status="confirmed">
-                      <td>#1048</td>
-                      <td>
-                        <div class="customer">
-                          <img src="https://i.pravatar.cc/100?img=11" /><span
-                            >John Smith</span
-                          >
-                        </div>
-                      </td>
-                      <td>AVATR 12</td>
-                      <td>Nov 15, 2026</td>
-                      <td>2</td>
-                      <td>$90</td>
-                      <td><span class="status confirmed">Confirmed</span></td>
-                      <td>
-                        <i class="bi bi-pencil-square"></i>
-                        <i class="bi bi-trash3 ms-2"></i>
-                      </td>
-                    </tr>
-                    <tr data-status="confirmed">
-                      <td>#1047</td>
-                      <td>
-                        <div class="customer">
-                          <img src="https://i.pravatar.cc/100?img=12" /><span
-                            >David Wilson</span
-                          >
-                        </div>
-                      </td>
-                      <td>BMW 5 Series</td>
-                      <td>Nov 14, 2026</td>
-                      <td>3</td>
-                      <td>$186</td>
-                      <td><span class="status confirmed">Confirmed</span></td>
-
-                      <td>
-                        <i class="bi bi-pencil-square"></i>
-                        <i class="bi bi-trash3 ms-2"></i>
-                      </td>
-                    </tr> -->
+                  <tbody id="bookingShowList">
+                    
                   </tbody>
                 </table>
               </div>
@@ -1672,7 +1609,7 @@
                       <th>Email</th>
                       <th>Phone</th>
                       <th>Bookings</th>
-                      <th>Joined</th>
+                      <th>Status</th>
                     </tr>
                   </thead>
                   <tbody id="customerinfo">

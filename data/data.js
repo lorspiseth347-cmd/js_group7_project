@@ -291,7 +291,7 @@ cardShow(allcar, "allcar");
 
 function bookingCar(id) {
   // Find selected car
-  let selectedCar = Allcar.find((car) => car.id === id);
+  let selectedCar = allcar.find((car) => car.id === id);
 
   // Check whether car exists
   if (!selectedCar) {
@@ -309,3 +309,90 @@ function bookingCar(id) {
   localStorage.setItem("bookingCart", JSON.stringify(bookingCart));
 }
 
+// ===================Search Car==========================
+
+function searchCar(key, containerId) {
+  let seachInput = document.getElementById("searchInput");
+  // let seachInput = document.getElementById("searchAvatr");
+
+  let container = document.getElementById(containerId);
+
+  if (!seachInput || !container) return;
+  //listen when user type
+  seachInput.addEventListener("input", function () {
+    let seachValue = seachInput.value.toLowerCase().trim();
+
+    let cars = JSON.parse(localStorage.getItem(key)) || [];
+
+    //filter the car
+    let filterCar = cars.filter((car) => {
+      return car.name.toLowerCase().includes(seachValue);
+    });
+    showFilterCar(filterCar, container);
+  });
+}
+
+function showFilterCar(cars, container, key) {
+  container.innerHTML = cars
+    .map(
+      (car) => `
+        <div class="col-12 col-md-4 col-lg-3 py-3">
+
+            <div class="card card1 item reveal position-relative">
+
+                <img src="${car.images}"
+                     class="card-img-top img-fluid"
+                     alt="${car.name}">
+
+                <span class="bg-warning fw-bold badge"
+                    style="position:absolute; top:10px; right:10px">
+                    ${car.available} Available
+                </span>
+
+                <div class="card-body">
+
+                    <h5 class="card-title">${car.name}</h5>
+
+                    <span class="text-muted">
+                        <i class="bi bi-person-add"></i>
+                        ${car.seat} Seats
+                    </span>
+
+                    <span class="text-muted ms-1">
+                        <i class="bi bi-gear"></i>
+                        ${car.transmission}
+                    </span>
+
+                    <div class="col-12" style="position:relative">
+                        <p class="price bg-success badge"
+                           style="position:absolute; left:-10px">
+                            $${car.price}/day
+                        </p>
+                    </div>
+
+                    <hr class="mt-1">
+
+                    <div class="d-flex">
+
+                        <a class="btn btn-outline-secondary fw-bold w-100"
+                           href="../CardDetail/CarDetail.html?id=${car.id}">
+                            View
+                        </a>
+
+                        <a class="booking btn btn-warning w-100 fw-bold ms-2" href="../detailCart/CarDetail.html?id=${car.id}">
+                    Booking
+                  </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    `,
+    )
+    .join("");
+}
+searchCar("AvatrCar", "showavatr")
+searchCar("bmwCar", "showbmw")
+searchCar("bmwCar", "allcar")
+searchCar("AvatrCar", "allcar")

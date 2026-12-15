@@ -413,18 +413,6 @@ function bookingCar(id) {
     id: Date.now(),
   };
 
-  // Get existing customer information
-  // let bookingInfo = JSON.parse(localStorage.getItem("bookingInfo")) || [];
-
-  // Create customer information
-  // let customer = {
-  //   name: fullname,
-  //   email: email,
-  //   phone: phone,
-  //   address: address,
-  //   id: Date.now(),
-  // };
-
   // Save data into arrays
   bookingCart.push(bookingData);
 
@@ -448,6 +436,7 @@ function bookingCar(id) {
 
   // Store in localStorage
   localStorage.setItem("bookingCart", JSON.stringify(bookingCart));
+  
   localStorage.setItem("bookingInfo", JSON.stringify(bookingInfo));
 
   console.log("Booking saved:", bookingData);
