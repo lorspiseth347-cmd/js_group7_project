@@ -235,8 +235,6 @@ function deleteCar(key, id) {
   alert("Car deleted successfully!");
 }
 
-
-
 let customerlist = JSON.parse(localStorage.getItem("customer")) || [];
 
 function customerShow() {
@@ -264,18 +262,15 @@ function customerShow() {
 }
 customerShow();
 
+let getBooking = JSON.parse(localStorage.getItem("bookingCart")) || [];
 
-
-let getBooking = JSON.parse(localStorage.getItem("bookingCart")) || [] 
-
-function bookingShowTable(){
-
-  // let getBooking = JSON.parse(localStorage.getItem("bookingCart")) || [] 
-  let BookingShowList = document.getElementById("bookingShowList")
+function bookingShowTable() {
+  // let getBooking = JSON.parse(localStorage.getItem("bookingCart")) || []
+  let BookingShowList = document.getElementById("bookingShowList");
 
   BookingShowList.innerHTML = "";
 
-  getBooking.forEach((booking) =>{
+  getBooking.forEach((booking) => {
     BookingShowList.innerHTML += `
                     <tr data-status="confirmed">
                       <td>#1048</td>
@@ -296,9 +291,36 @@ function bookingShowTable(){
                         <i class="bi bi-trash3 ms-2"></i>
                       </td>
                     </tr>
-    `
-  })
+    `;
+  });
 }
-bookingShowTable()
+bookingShowTable();
 
+let recentBooking = JSON.parse(localStorage.getItem("bookingCart"));
 
+function recentShow() {
+  let showRecent = document.getElementById("recentbookingShow");
+  showRecent.innerHTML = "";
+
+  recentBooking.forEach((recent) => {
+    showRecent.innerHTML += `
+                    <tr data-status="confirmed">
+                    
+                      <td>
+                        <div class="customer">
+                          <img src="https://i.pravatar.cc/100?img=11" /><span
+                            >${recent.nameCustomer}</span
+                          >
+                        </div>
+                      </td>
+                      <td>${recent.name}</td>
+                      <td>${recent.pickupDate}</td>
+                  
+                      <td>$${recent.totalPrice}</td>
+                      <td><span class="status confirmed">Confirmed</span></td>
+                     
+                    </tr>
+    `;
+  });
+}
+recentShow();
