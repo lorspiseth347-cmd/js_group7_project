@@ -73,6 +73,7 @@ addCarForm.addEventListener("submit", function (e) {
 
 let avatr1 = JSON.parse(localStorage.getItem("AvatrCar")) || [];
 let bmw1 = JSON.parse(localStorage.getItem("bmwCar")) || [];
+let total1 = [...avatr1,...bmw1]
 
 function showListAvatr(cars, containerId, key) {
   let containerCar = document.getElementById(containerId);
@@ -237,6 +238,10 @@ function deleteCar(key, id) {
 
 let customerlist = JSON.parse(localStorage.getItem("customer")) || [];
 
+let showTotalCustomer = customerlist.length
+let totalCustomer = document.getElementById("totalCustomerShow")
+totalCustomer.innerHTML = showTotalCustomer
+
 function customerShow() {
   let customershow = document.getElementById("customerinfo");
 
@@ -324,3 +329,11 @@ function recentShow() {
   });
 }
 recentShow();
+
+let totalCar = total1.length
+let showTotalCar = document.getElementById("totalCar")
+showTotalCar.innerHTML = totalCar
+
+let totalbook = recentBooking.length
+let showTotalBooking = document.getElementById("totalBookingShow")
+showTotalBooking.innerHTML = totalbook
