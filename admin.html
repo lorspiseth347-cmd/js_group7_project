@@ -1,0 +1,1834 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAR. Rent Dashboard</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      .bi-trash3:hover {
+        color: red;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6fa;
+        color: #222;
+      }
+
+      /* Hidden radios / checkbox that drive the pages (no JavaScript) */
+      .sr {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+        width: 0;
+        height: 0;
+      }
+
+      .dashboard-wrapper {
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 250px;
+        height: 100vh;
+        background: #080836;
+        color: white;
+        padding: 10px 14px;
+        flex-shrink: 0;
+        position: sticky;
+        top: 0;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+      }
+      .brand {
+        font-size: 25px;
+        font-weight: bold;
+        margin-bottom: 15px;
+      }
+      .brand span {
+        color: #ffc107;
+      }
+      .menu-title {
+        color: #8585a5;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        margin: 12px 3px;
+      }
+      .nav-menu {
+        list-style: none;
+        padding: 0;
+      }
+      .nav-menu li {
+        margin-bottom: 5px;
+      }
+      .nav-menu label {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        color: #c1c1d4;
+        transition: 0.3s;
+        width: 100%;
+      }
+      .nav-menu label i {
+        font-size: 20px;
+      }
+      .nav-menu label:hover {
+        background: #ffc107;
+        color: #080836;
+      }
+
+      /* Active menu item */
+      #r-dashboard:checked
+        ~ .dashboard-wrapper
+        label[for="r-dashboard"].nav-item,
+      #r-cars:checked ~ .dashboard-wrapper label[for="r-cars"].nav-item,
+      #r-bookings:checked ~ .dashboard-wrapper label[for="r-bookings"].nav-item,
+      #r-customers:checked
+        ~ .dashboard-wrapper
+        label[for="r-customers"].nav-item,
+      #r-payments:checked ~ .dashboard-wrapper label[for="r-payments"].nav-item,
+      #r-settings:checked ~ .dashboard-wrapper label[for="r-settings"].nav-item,
+      #r-help:checked ~ .dashboard-wrapper label[for="r-help"].nav-item {
+        background: #ffc107;
+        color: #080836;
+      }
+
+      /* Pages */
+      .page {
+        display: none;
+      }
+      #r-dashboard:checked ~ .dashboard-wrapper #page-dashboard,
+      #r-cars:checked ~ .dashboard-wrapper #page-cars,
+      #r-bookings:checked ~ .dashboard-wrapper #page-bookings,
+      #r-customers:checked ~ .dashboard-wrapper #page-customers,
+      #r-payments:checked ~ .dashboard-wrapper #page-payments,
+      #r-settings:checked ~ .dashboard-wrapper #page-settings,
+      #r-help:checked ~ .dashboard-wrapper #page-help {
+        display: block;
+        animation: fadeIn 0.25s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* Top bar title per page */
+      .t {
+        display: none;
+      }
+      #r-dashboard:checked ~ .dashboard-wrapper .t-dashboard,
+      #r-cars:checked ~ .dashboard-wrapper .t-cars,
+      #r-bookings:checked ~ .dashboard-wrapper .t-bookings,
+      #r-customers:checked ~ .dashboard-wrapper .t-customers,
+      #r-payments:checked ~ .dashboard-wrapper .t-payments,
+      #r-settings:checked ~ .dashboard-wrapper .t-settings,
+      #r-help:checked ~ .dashboard-wrapper .t-help {
+        display: inline;
+      }
+
+      /* Main */
+      .main-content {
+        flex: 1;
+        min-width: 0;
+        height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+      .topbar {
+        height: 85px;
+        background: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 35px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid #eee;
+      }
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 25px;
+        cursor: pointer;
+      }
+      .sidebar-overlay {
+        display: none;
+      }
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+      }
+      .notification {
+        position: relative;
+        border: none;
+        background: none;
+        font-size: 21px;
+      }
+      .notification span {
+        position: absolute;
+        top: 2px;
+        right: 1px;
+        width: 8px;
+        height: 8px;
+        background: red;
+        border-radius: 50%;
+      }
+      .admin-profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .admin-profile img {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+      }
+      .admin-profile h6 {
+        margin: 0;
+        font-size: 14px;
+      }
+      .admin-profile small {
+        color: #888;
+      }
+
+      .dashboard-body {
+        padding: 30px 35px;
+      }
+
+      .page-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        gap: 12px;
+      }
+      .page-heading h3 {
+        font-weight: bold;
+      }
+      .page-heading p,
+      .section-heading p {
+        color: #888;
+        font-size: 14px;
+        margin-top: 5px;
+      }
+
+      .add-btn,
+      .manage-btn {
+        background: #ffc107;
+        border: none;
+        padding: 11px 18px;
+        border-radius: 7px;
+        font-weight: bold;
+        transition: 0.3s;
+        cursor: pointer;
+        display: inline-block;
+      }
+      .add-btn:hover,
+      .manage-btn:hover {
+        background: #e6ad00;
+        transform: translateY(-2px);
+      }
+
+      /* Stats */
+      .stat-card {
+        background: white;
+        padding: 22px;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.03);
+      }
+      .stat-icon {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        font-size: 21px;
+        margin-bottom: 15px;
+      }
+      .blue {
+        background: #e6f0ff;
+        color: #2878e5;
+      }
+      .green {
+        background: #e2f8ed;
+        color: #16a05d;
+      }
+      .orange {
+        background: #fff0df;
+        color: #ed922d;
+      }
+      .purple {
+        background: #f0e8ff;
+        color: #8654d8;
+      }
+      .stat-card p {
+        color: #888;
+        font-size: 14px;
+        margin-bottom: 5px;
+      }
+      .stat-card h3 {
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+      .stat-card small {
+        color: #999;
+        font-size: 12px;
+      }
+
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .section-heading h5 {
+        font-weight: bold;
+        margin-bottom: 0;
+      }
+      .section-heading label {
+        color: #080836;
+        font-weight: bold;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      /* Cars */
+      .car-card {
+        background: white;
+        border-radius: 13px;
+        overflow: hidden;
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+        transition: 0.3s;
+      }
+      .car-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.09);
+      }
+      .car-image {
+        height: 210px;
+        position: relative;
+        overflow: hidden;
+      }
+      .car-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .available,
+      .rented {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        z-index: 1;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+      .available {
+        background: #d7f8e4;
+        color: #168c4a;
+      }
+      .rented {
+        background: #fff0d6;
+        color: #d68b00;
+      }
+      .car-info {
+        padding: 20px;
+      }
+      .car-info h5 {
+        font-weight: bold;
+      }
+      .car-info p {
+        color: #888;
+        font-size: 13px;
+      }
+      .more-btn {
+        background: #f5f5f5;
+        border: none;
+        width: 35px;
+        height: 35px;
+        border-radius: 7px;
+      }
+      .car-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 20px;
+      }
+      .car-details span {
+        font-size: 12px;
+        color: #777;
+      }
+      .car-details i {
+        color: #080836;
+        margin-right: 4px;
+      }
+      .price {
+        color: #080836;
+        margin: 0;
+      }
+      .price small {
+        color: #888;
+        font-size: 12px;
+        font-weight: normal;
+      }
+
+      /* Tables */
+      .booking-section {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.03);
+        margin-bottom: 24px;
+      }
+      .table thead th {
+        background: #f7f8fc;
+        color: #777;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 15px;
+        white-space: nowrap;
+      }
+      .table tbody td {
+        padding: 15px;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      .customer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+      }
+      .customer img {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+      }
+      .status {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: bold;
+      }
+      .confirmed {
+        background: #e0f8e9;
+        color: #168c4a;
+      }
+      .pending {
+        background: #fff2d8;
+        color: #d68b00;
+      }
+      .completed {
+        background: #e6edff;
+        color: #3767cf;
+      }
+      .cancelled {
+        background: #ffe4e4;
+        color: #d63b3b;
+      }
+
+      /* Booking filters (radio-driven) */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .filter-bar label {
+        border: 1px solid #e3e5ee;
+        background: white;
+        padding: 7px 16px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #666;
+        transition: 0.2s;
+        cursor: pointer;
+      }
+      .filter-bar label:hover {
+        background: #080836;
+        color: white;
+        border-color: #080836;
+      }
+      #f-all:checked ~ .filter-bar label[for="f-all"],
+      #f-confirmed:checked ~ .filter-bar label[for="f-confirmed"],
+      #f-pending:checked ~ .filter-bar label[for="f-pending"],
+      #f-completed:checked ~ .filter-bar label[for="f-completed"],
+      #f-cancelled:checked ~ .filter-bar label[for="f-cancelled"] {
+        background: #080836;
+        color: white;
+        border-color: #080836;
+      }
+      #f-confirmed:checked
+        ~ .table-responsive
+        tr[data-status]:not([data-status="confirmed"]),
+      #f-pending:checked
+        ~ .table-responsive
+        tr[data-status]:not([data-status="pending"]),
+      #f-completed:checked
+        ~ .table-responsive
+        tr[data-status]:not([data-status="completed"]),
+      #f-cancelled:checked
+        ~ .table-responsive
+        tr[data-status]:not([data-status="cancelled"]) {
+        display: none;
+      }
+
+      /* Settings */
+      .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #555;
+      }
+      .form-control,
+      .form-select {
+        font-size: 14px;
+        padding: 10px 12px;
+      }
+      .form-control:focus,
+      .form-select:focus {
+        border-color: #ffc107;
+        box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+      }
+
+      /* FAQ (native <details>, no JS) */
+      .faq details {
+        border-bottom: 1px solid #eee;
+      }
+      .faq summary {
+        padding: 16px 4px;
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq summary::after {
+        content: "\F282";
+        font-family: "bootstrap-icons";
+        font-size: 13px;
+        transition: 0.2s;
+      }
+      .faq details[open] summary {
+        color: #080836;
+      }
+      .faq details[open] summary::after {
+        transform: rotate(180deg);
+      }
+      .faq details p {
+        padding: 0 4px 16px;
+        color: #666;
+        font-size: 14px;
+      }
+
+      /* Responsive */
+      @media (max-width: 991px) {
+        .sidebar {
+          position: fixed;
+          left: -260px;
+          top: 0;
+          bottom: 0;
+          height: 100vh;
+          z-index: 1000;
+          transition: 0.3s;
+          overflow-y: auto;
+        }
+        #sidebar-toggle:checked ~ .dashboard-wrapper .sidebar {
+          left: 0;
+        }
+        #sidebar-toggle:checked ~ .dashboard-wrapper .sidebar-overlay {
+          display: block;
+          position: fixed;
+          inset: 0;
+          z-index: 999;
+          background: rgba(0, 0, 0, 0.4);
+        }
+        .menu-toggle {
+          display: block;
+        }
+        .dashboard-body {
+          padding: 25px 20px;
+        }
+        .topbar {
+          padding: 0 20px;
+        }
+      }
+      @media (max-width: 576px) {
+        .dashboard-body {
+          padding: 20px 12px;
+        }
+        .topbar {
+          height: 75px;
+          padding: 0 12px;
+        }
+        .admin-profile small {
+          display: none;
+        }
+        .admin-profile img {
+          width: 35px;
+          height: 35px;
+        }
+        .top-actions {
+          gap: 12px;
+        }
+        .page-heading {
+          align-items: flex-start;
+        }
+        .page-heading h3 {
+          font-size: 21px;
+        }
+        .page-heading p {
+          font-size: 12px;
+        }
+        .add-btn {
+          font-size: 11px;
+          padding: 10px;
+          white-space: nowrap;
+        }
+        .section-heading h5 {
+          font-size: 16px;
+        }
+        .booking-section {
+          padding: 15px;
+        }
+
+      }
+      .customer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.customer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #fff0c2;
+    color: #d69e00;
+
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+    </style>
+  </head>
+
+  <body>
+    <!-- State holders: must come before .dashboard-wrapper -->
+    <input
+      type="checkbox"
+      id="sidebar-toggle"
+      class="sr"
+      aria-label="Toggle sidebar"
+    />
+    <input type="radio" name="page" id="r-dashboard" class="sr" checked />
+    <input type="radio" name="page" id="r-cars" class="sr" />
+    <input type="radio" name="page" id="r-bookings" class="sr" />
+    <input type="radio" name="page" id="r-customers" class="sr" />
+    <input type="radio" name="page" id="r-payments" class="sr" />
+    <input type="radio" name="page" id="r-settings" class="sr" />
+    <input type="radio" name="page" id="r-help" class="sr" />
+
+    <div class="dashboard-wrapper">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="brand"><span>CAR.</span> Rent</div>
+
+        <div class="menu-title">MENU</div>
+        <ul class="nav-menu">
+          <li>
+            <label class="nav-item" for="r-dashboard"
+              ><i class="bi bi-grid"></i><span>Dashboard</span></label
+            >
+          </li>
+          <li>
+            <label class="nav-item" for="r-cars"
+              ><i class="bi bi-car-front"></i><span>My Cars</span></label
+            >
+          </li>
+          <li>
+            <label class="nav-item" for="r-bookings"
+              ><i class="bi bi-calendar-check"></i><span>Bookings</span></label
+            >
+          </li>
+          <li>
+            <label class="nav-item" for="r-customers"
+              ><i class="bi bi-people"></i><span>Customers</span></label
+            >
+          </li>
+          <li>
+            <label class="nav-item" for="r-payments"
+              ><i class="bi bi-wallet2"></i><span>Payments</span></label
+            >
+          </li>
+        </ul>
+
+        <div class="menu-title mt-1">GENERAL</div>
+        <ul class="nav-menu">
+          <li>
+            <label class="nav-item" for="r-settings"
+              ><i class="bi bi-gear"></i><span>Settings</span></label
+            >
+          </li>
+          <li>
+            <label class="nav-item" for="r-help"
+              ><i class="bi bi-question-circle"></i
+              ><span>Help Center</span></label
+            >
+          </li>
+        </ul>
+
+        <a href="index.html">
+          <div
+            class="btn btn-danger position-absolute bottom-0"
+            style="width: 200px; margin-bottom: 10px"
+          >
+            <i class="bi text-white me-1 bi-box-arrow-right"></i>
+            <span class="text-white">Logout</span>
+          </div>
+        </a>
+      </aside>
+
+      <!-- Tap outside to close sidebar on mobile -->
+      <label class="sidebar-overlay" for="sidebar-toggle"></label>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <nav class="topbar">
+          <div class="d-flex align-items-center gap-3">
+            <label class="menu-toggle" for="sidebar-toggle"
+              ><i class="bi bi-list"></i
+            ></label>
+            <div>
+              <h5 class="mb-0 fw-bold">
+                <span class="t t-dashboard">Dashboard</span>
+                <span class="t t-cars">My Cars</span>
+                <span class="t t-bookings">Bookings</span>
+                <span class="t t-customers">Customers</span>
+                <span class="t t-payments">Payments</span>
+                <span class="t t-settings">Settings</span>
+                <span class="t t-help">Help Center</span>
+              </h5>
+              <small class="text-secondary">Welcome back, Admin!</small>
+            </div>
+          </div>
+
+          <div class="top-actions">
+            <div
+              class=" position-relative"
+              type="button"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#messageCanvas5"
+            >
+              <i class="bi bi-bell fs-3"></i></i> 
+
+              <span
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+              >
+                3
+              </span>
+            </div>
+
+            <!-- Offcanvas -->
+            <div
+              class="offcanvas offcanvas-end"
+              tabindex="-1"
+              id="messageCanvas5"
+              data-bs-backdrop="false"
+            >
+              <!-- Header -->
+              <div class="offcanvas-header border-bottom">
+                <div>
+                  <h5 class="offcanvas-title fw-bold">Messages</h5>
+                  <small class="text-muted">You have 3 unread messages</small>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="offcanvas"
+                ></button>
+              </div>
+
+              <!-- Body -->
+              <div class="offcanvas-body p-0">
+                <!-- Message 1 -->
+                <div class="d-flex align-items-center p-3 border-bottom">
+                  <img
+                    src="https://i.pravatar.cc/100?img=12"
+                    class="rounded-circle me-3"
+                    width="50"
+                    height="50"
+                    alt="User"
+                  />
+
+                  <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between">
+                      <h6 class="mb-1 fw-bold">John Smith</h6>
+                      <small class="text-muted">10:30 AM</small>
+                    </div>
+
+                    <p class="text-muted small mb-0">
+                      Hello, is the BMW available today?
+                    </p>
+                  </div>
+
+                  <span class="badge bg-primary rounded-pill ms-2">1</span>
+                </div>
+
+                <!-- Message 2 -->
+                <div class="d-flex align-items-center p-3 border-bottom">
+                  <img
+                    src="https://i.pravatar.cc/100?img=32"
+                    class="rounded-circle me-3"
+                    width="50"
+                    height="50"
+                    alt="User"
+                  />
+
+                  <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between">
+                      <h6 class="mb-1 fw-bold">Sarah Johnson</h6>
+                      <small class="text-muted">09:15 AM</small>
+                    </div>
+
+                    <p class="text-muted small mb-0">
+                      I have completed my booking.
+                    </p>
+                  </div>
+
+                  <span class="badge bg-primary rounded-pill ms-2">2</span>
+                </div>
+
+                <!-- Message 3 -->
+                <div class="d-flex align-items-center p-3 border-bottom">
+                  <img
+                    src="https://i.pravatar.cc/100?img=11"
+                    class="rounded-circle me-3"
+                    width="50"
+                    height="50"
+                    alt="User"
+                  />
+
+                  <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between">
+                      <h6 class="mb-1 fw-bold">David Lee</h6>
+                      <small class="text-muted">Yesterday</small>
+                    </div>
+
+                    <p class="text-muted small mb-0">
+                      Thank you for your service!
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-profile">
+              <img src="https://i.pravatar.cc/100?img=12" alt="Admin" />
+              <div>
+                <h6>Admin</h6>
+                <small>Administrator</small>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <section class="dashboard-body">
+          <!-- ============ DASHBOARD ============ -->
+          <div class="page" id="page-dashboard">
+            <div class="page-heading">
+              <div>
+                <h3>Overview</h3>
+                <p>Here's what's happening with your rental business.</p>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-12 col-sm-6 col-xl-3">
+                <div class="stat-card">
+                  <div class="stat-icon blue">
+                    <i class="bi bi-car-front-fill"></i>
+                  </div>
+                  <p>Total Cars</p>
+                  <h3 id="totalCar">
+                    0
+                  </h3>
+                  <small>AVATR & BMW</small>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-3">
+                <div class="stat-card">
+                  <div class="stat-icon green">
+                    <i class="bi bi-calendar-check"></i>
+                  </div>
+                  <p>Total Bookings</p>
+                  <h3 id="totalBookingShow">0</h3>
+                  <small>All reservations</small>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-3">
+                <div class="stat-card">
+                  <div class="stat-icon orange">
+                    <i class="bi bi-currency-dollar"></i>
+                  </div>
+                  <p>Total Revenue</p>
+                  <h3 class="totapriceShow">$276</h3>
+                  <small>Monthly revenue</small>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-3">
+                <div class="stat-card">
+                  <div class="stat-icon purple">
+                    <i class="bi bi-people-fill"></i>
+                  </div>
+                  <p>Customers</p>
+                  <h3 id="totalCustomerShow">02</h3>
+                  <small>Registered customers</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-heading">
+              <div>
+                <h5>My Cars</h5>
+                <p>Manage your available rental vehicles.</p>
+              </div>
+              <label for="r-cars"
+                ><a
+                  class="text-decoration-none text-dark"
+                  href="carType/allcar.html"
+                  >View all </a
+                ><i class="bi bi-arrow-right"></i
+              ></label>
+            </div>
+
+            <div class="row g-4 mb-4">
+              <div class="col-12 col-lg-6">
+                <div class="car-card">
+                  <div class="car-image">
+                    <!-- <span class="available">Available</span> -->
+                    <img src="picture/avatar4.jpg" alt="AVATR car" />
+                  </div>
+                  <div class="car-info">
+                    <div class="d-flex justify-content-between">
+                      <div>
+                        <h5>AVATR</h5>
+                        <p id="AVATR">
+
+                        </p>
+                      </div>
+                      <button class="more-btn">
+                        <i class="bi bi-three-dots"></i>
+                      </button>
+                    </div>
+                    <div class="car-details">
+                      <span
+                        ><i class="bi bi-lightning-charge"></i> Electric</span
+                      >
+                      <!-- <span><i class="bi bi-people"></i> 5 Seats</span> -->
+                      <span><i class="bi bi-gear"></i> Automatic</span>
+                    </div>
+                    <hr />
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <h5 class="price">Available : 8</h5>
+                      <a href="carType/Avatar.html">
+                        <button class="manage-btn">View Car</button></a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-lg-6">
+                <div class="car-card">
+                  <div class="car-image">
+                    <!-- <span class="rented">Rented</span> -->
+                    <img
+                      src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900"
+                      alt="BMW car"
+                    />
+                  </div>
+                  <div class="car-info">
+                    <div class="d-flex justify-content-between">
+                      <div>
+                        <h5 class="fw-bold">BMW</h5>
+                        <p id="BMW"></p>
+                      </div>
+                      <button class="more-btn">
+                        <i class="bi bi-three-dots"></i>
+                      </button>
+                    </div>
+                    <div class="car-details">
+                      <span><i class="bi bi-fuel-pump"></i> Petrol</span>
+                      <!-- <span><i class="bi bi-people"></i> 5 Seats</span> -->
+                      <span><i class="bi bi-gear"></i> Automatic</span>
+                    </div>
+                    <hr />
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <h5 class="price">Available : 6</h5>
+                      <a href="carType/BMW.html">
+                        <button class="manage-btn">View Car</button>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="booking-section">
+              <div class="section-heading">
+                <div>
+                  <h5>Recent Bookings</h5>
+                  <p>Latest customer reservations.</p>
+                </div>
+                <label for="r-bookings"
+                  >View All <i class="bi bi-arrow-right"></i
+                ></label>
+              </div>
+              <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Car Model</th>
+                      <th>Booking Date</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentbookingShow">
+                    
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ MY CARS ============ -->
+          <div class="page" id="page-cars">
+            <div class="page-heading">
+              <div>
+                <h3>My Cars</h3>
+                <p>Manage your rental fleet.</p>
+              </div>
+              <button
+                type="button"
+                class="btn btn-warning"
+                data-bs-toggle="modal"
+                data-bs-target="#exampleModal1"
+              >
+                + Add new car
+              </button>
+            </div>
+            <div
+              class="modal fade"
+              id="exampleModal1"
+              tabindex="-1"
+              aria-labelledby="exampleModalLabel"
+              aria-hidden="true"
+            >
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-header bg-white border-0 pt-2 px-4">
+                      <h4 class="fw-bold">Add New Car</h4>
+                      <p class="text-muted">
+                        Enter the information to add a new car.
+                      </p>
+                    </div>
+
+                    <div class="card-body px-4">
+                      <form id="addCarForm">
+                      <!-- Car Image -->
+                      <div class="mb-2">
+                        <label class="form-label fw-semibold">Car Image</label>
+
+                        <input
+                          type="file"
+                          class="form-control"
+                          id="carImage"
+                          accept="image/*"
+                          required
+                        />
+                      </div>
+
+                      <div class="row">
+                        <!-- Car Name -->
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label fw-semibold">Car Name</label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="carName"
+                            placeholder="Enter car name"
+                            required
+                          />
+                        </div>
+
+                        <!-- Brand -->
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label fw-semibold">Brand</label>
+
+                          <select class="form-select" id="carBrand" required>
+                            <option value="" selected disabled>Select brand</option>
+                            <option value="bmwCar">BMW</option>
+                            <option value="AvatrCar">AVATR</option>
+                          </select>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label fw-semibold"
+                            >Price / Day ($)</label
+                          >
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="carPrice"
+                            required
+                          />
+                        </div>
+
+                        <!-- Seats -->
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label fw-semibold">Seats</label>
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="carSeat"
+                            required
+                          />
+                        </div>
+
+                        <!-- Fuel / Type -->
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label fw-semibold">Car Type</label>
+
+                          <select class="form-select" id="carType" required>
+                            <option value="" selected disabled>
+                              Select car type
+                            </option>
+                            <option>Electric Sedan</option>
+                            <option>Electric SUV</option>
+                            <option>Luxury Sedan</option>
+                            <option>Luxury SUV</option>
+                            <option>Luxury Coupe</option>
+                          </select>
+                        </div>
+
+                        <!-- Transmission -->
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label fw-semibold">Transmission</label>
+
+                          <select class="form-select" id="carTransmission" required>
+                            <option value="" selected disabled>
+                              Select transmission
+                            </option>
+                            <option>Automatic</option>
+                            <option>Manual</option>
+                          </select>
+                        </div>
+
+                        <!-- Available -->
+                        <div class="col-md-6 mb-3">
+                          <label class="form-label fw-semibold">Available</label>
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="carAvailable"
+                            value="1"
+                            min="0"
+                            required
+                          />
+                        </div>
+
+                        <!-- Description -->
+                        <div class="col-12 mb-3">
+                          <label class="form-label fw-semibold">Description</label>
+
+                          <textarea
+                            class="form-control"
+                            id="carDescription"
+                            rows="3"
+                            required
+                          ></textarea>
+                        </div>
+                      </div>
+
+                      <div class="d-flex justify-content-end gap-2 mt-3">
+                        <button type="reset" class="btn btn-light border px-4">
+                          Cancel
+                        </button>
+
+                        <button type="submit" class="btn btn-warning px-4">
+                          <i class="bi bi-plus-lg me-1"></i> Add Car
+                        </button>
+                      </div>
+                    </form> 
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+              <div class="col-12 col-lg-6">
+                <div class="car-card">
+                  <div class="car-image">
+                    <!-- <span class="available">Available</span> -->
+                    <img
+                      src="picture/avatar2.jpg"
+                      alt="AVATR car"
+                    />
+                  </div>
+                  <div class="car-info">
+                    <div class="d-flex justify-content-between">
+                      <div>
+                        <h5>AVATR 12</h5>
+                        <p>Electric Luxury Sedan</p>
+                      </div>
+                      <button class="more-btn">
+                        <i class="bi bi-three-dots"></i>
+                      </button>
+                    </div>
+                    <div class="car-details">
+                      <span
+                        ><i class="bi bi-lightning-charge"></i> Electric</span
+                      >
+                      <!-- <span><i class="bi bi-people"></i> 5 Seats</span> -->
+                      <span><i class="bi bi-gear"></i> Automatic</span>
+                    </div>
+                    <hr />
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <h5 class="price">Available : 8</h5>
+                      <a href="#Electric">
+                        <button class="manage-btn">Manage Car</button></a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6">
+                <div class="car-card">
+                  <div class="car-image">
+                    <!-- <span class="rented">Rented</span> -->
+                    <img
+                      src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900"
+                      alt="BMW car"
+                    />
+                  </div>
+                  <div class="car-info">
+                    <div class="d-flex justify-content-between">
+                      <div>
+                        <h5>BMW 5 Series</h5>
+                        <p>Luxury Sport Sedan</p>
+                      </div>
+                      <button class="more-btn">
+                        <i class="bi bi-three-dots"></i>
+                      </button>
+                    </div>
+                    <div class="car-details">
+                      <span><i class="bi bi-fuel-pump"></i> Petrol</span>
+
+                      <span><i class="bi bi-gear"></i> Automatic</span>
+                    </div>
+                    <hr />
+                    <div
+                      class="d-flex justify-content-between align-items-center"
+                    >
+                      <h5 class="price">Available : 6</h5>
+                      <a href="#Petrol">
+                        <button class="manage-btn">Manage Car</button>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="booking-section">
+              <div class="section-heading">
+                <div>
+                  <h5 id="Electric">Fleet Electric Menagement</h5>
+                  <p>Status and earnings per vehicle.</p>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Car</th>
+                      <th>Type</th>
+                      <th>Rate / Day</th>
+                      <th>Available</th>
+                      <th>Status</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="Avatrinfo">
+                   
+                  </tbody>
+
+                  <div class="modal fade" id="editCarModal" tabindex="-1" aria-hidden="true">
+                      <!-- Set max-width: 600px on modal-dialog for proper centering & mobile responsiveness -->
+                      <div class="modal-dialog modal-dialog-centered" style="max-width: 600px;">
+                        <div class="modal-content border-0 rounded-4 shadow-lg">
+                          
+                          <!-- Header -->
+                          <div class="modal-header border-bottom px-4 py-3">
+                            <div class="d-flex align-items-center gap-3">
+                              <div class="bg-warning-subtle text-warning-emphasis rounded-3 p-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
+                                <i class="bi bi-car-front-fill fs-5"></i>
+                              </div>
+                              <div>
+                                <h5 class="fw-bold mb-0">Edit Car Details</h5>
+                                <p class="text-muted small mb-0">Update vehicle specifications and availability.</p>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              class="btn-close"
+                              data-bs-dismiss="modal"
+                              aria-label="Close"
+                            ></button>
+                          </div>
+
+                          <!-- Body -->
+                          <div class="modal-body p-4">
+                            <form id="editCarForm">
+                              
+                              <!-- Section 1: Vehicle Media -->
+                              <div class="mb-4">
+                                <label class="form-label fw-semibold small text-uppercase text-muted mb-2">
+                                  Vehicle Image
+                                </label>
+                                <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3 border">
+                                  <!-- Preview Thumbnail -->
+                                  <img
+                                    id="editCarPreview"
+                                    src="https://placehold.co/100x70?text=Car"
+                                    alt="Current Car"
+                                    class="rounded-2 object-fit-cover border bg-white"
+                                    style="width: 90px; height: 64px;"
+                                  />
+                                  <div class="flex-grow-1">
+                                    <input
+                                      type="file"
+                                      class="form-control form-control-sm"
+                                      id="editCarImage"
+                                      accept="image/*"
+                                    />
+                                    <small class="text-muted d-block mt-1" style="font-size: 0.78rem;">
+                                      JPG, PNG or WebP. Leave empty to keep current image.
+                                    </small>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Section 2: Basic Information -->
+                              <div class="row g-3 mb-3">
+                                <!-- Car Name -->
+                                <div class="col-md-7">
+                                  <label for="editCarName" class="form-label fw-semibold small">Car Name</label>
+                                  <input
+                                    type="text"
+                                    class="form-control"
+                                    id="editCarName"
+                                    placeholder="e.g. BMW i4 M50"
+                                    required
+                                  />
+                                </div>
+
+                                <!-- Brand -->
+                                <div class="col-md-5">
+                                  <label for="editCarBrand" class="form-label fw-semibold small">Brand</label>
+                                  <select class="form-select" id="editCarBrand" required>
+                                    <option value="" disabled>Select brand</option>
+                                    <option value="bmwCar">BMW</option>
+                                    <option value="AvatrCar">AVATR</option>
+                                  </select>
+                                </div>
+                              </div>
+
+                              <!-- Section 3: Pricing & Capacity -->
+                              <div class="row g-3 mb-3">
+                                <!-- Price -->
+                                <div class="col-md-6">
+                                  <label for="editCarPrice" class="form-label fw-semibold small">Daily Rate</label>
+                                  <div class="input-group">
+                                    <span class="input-group-text bg-light text-muted">$</span>
+                                    <input
+                                      type="number"
+                                      class="form-control"
+                                      id="editCarPrice"
+                                      min="0"
+                                      placeholder="0.00"
+                                      required
+                                    />
+                                    <span class="input-group-text bg-light text-muted small">/ day</span>
+                                  </div>
+                                </div>
+
+                                <!-- Seats -->
+                                <div class="col-md-6">
+                                  <label for="editCarSeat" class="form-label fw-semibold small">Seating Capacity</label>
+                                  <div class="input-group">
+                                    <span class="input-group-text bg-light text-muted">
+                                      <i class="bi bi-people"></i>
+                                    </span>
+                                    <input
+                                      type="number"
+                                      class="form-control"
+                                      id="editCarSeat"
+                                      min="1"
+                                      max="15"
+                                      placeholder="5"
+                                      required
+                                    />
+                                    <span class="input-group-text bg-light text-muted small">Seats</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Section 4: Specifications (Balanced 3-Column Row) -->
+                              <div class="row g-3 mb-3">
+                                <!-- Car Type -->
+                                <div class="col-md-5">
+                                  <label for="editCarType" class="form-label fw-semibold small">Car Type</label>
+                                  <select class="form-select" id="editCarType" required>
+                                    <option value="" disabled>Select type</option>
+                                    <option>Electric Sedan</option>
+                                    <option>Electric SUV</option>
+                                    <option>Luxury Sedan</option>
+                                    <option>Luxury SUV</option>
+                                    <option>Luxury Coupe</option>
+                                    <option>Compact SUV</option>
+                                    <option>Luxury Electric Car</option>
+                                  </select>
+                                </div>
+
+                                <!-- Transmission -->
+                                <div class="col-md-4">
+                                  <label for="editCarTransmission" class="form-label fw-semibold small">Transmission</label>
+                                  <select class="form-select" id="editCarTransmission" required>
+                                    <option value="" disabled>Select</option>
+                                    <option>Automatic</option>
+                                    <option>Manual</option>
+                                  </select>
+                                </div>
+
+                                <!-- Available -->
+                                <div class="col-md-3">
+                                  <label for="editCarAvailable" class="form-label fw-semibold small">In Stock</label>
+                                  <input
+                                    type="number"
+                                    class="form-control"
+                                    id="editCarAvailable"
+                                    min="0"
+                                    placeholder="0"
+                                    required
+                                  />
+                                </div>
+                              </div>
+
+                              <!-- Section 5: Description -->
+                              <div class="mb-2">
+                                <label for="editCarDescription" class="form-label fw-semibold small">Description</label>
+                                <textarea
+                                  class="form-control"
+                                  id="editCarDescription"
+                                  rows="3"
+                                  placeholder="Highlight key features, range, interior comfort..."
+                                  required
+                                ></textarea>
+                              </div>
+
+                            </form>
+                          </div>
+
+                          <!-- Footer Buttons -->
+                          <div class="modal-footer bg-light border-top px-4 py-3 rounded-bottom-4">
+                            <button
+                              type="button"
+                              class="btn btn-outline-secondary px-4"
+                              data-bs-dismiss="modal"
+                            >
+                              Cancel
+                            </button>
+
+                            <!-- form="editCarForm" links this button to the form inside modal-body -->
+                            <button
+                              type="submit"
+                              form="editCarForm"
+                              class="btn btn-warning px-4 fw-semibold"
+                            >
+                              <i class="bi bi-check-lg me-1"></i> Save Changes
+                            </button>
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+
+                </table>
+              </div>
+            </div>
+
+            <div class="booking-section">
+              <div class="section-heading">
+                <div>
+                  <h5 id="Petrol">Fleet Petrol Menagement</h5>
+                  <p>Status and earnings per vehicle.</p>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Car</th>
+                      <th>Type</th>
+                      <th>Rate / Day</th>
+                      <th>Available</th>
+                      <th>Status</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="bmwinfo">
+                  
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ BOOKINGS ============ -->
+          <div style="height: 150vh;" class="page" id="page-bookings">
+            <div class="page-heading">
+              <div>
+                <h3>Bookings</h3>
+                <p>All customer reservations.</p>
+              </div>
+              <div>
+                <input class="form-control" type="search" placeholder="Search booking...">
+              </div>
+            </div>
+
+            <div class="booking-section">
+              <input
+                type="radio"
+                name="bfilter"
+                id="f-all"
+                class="sr"
+                checked
+              />
+              <input type="radio" name="bfilter" id="f-confirmed" class="sr" />
+              <input type="radio" name="bfilter" id="f-pending" class="sr" />
+              <input type="radio" name="bfilter" id="f-completed" class="sr" />
+              <input type="radio" name="bfilter" id="f-cancelled" class="sr" />
+
+              <div class="filter-bar">
+                <label for="f-all">All</label>
+                <label for="f-confirmed">Confirmed</label>
+                <label for="f-pending">Pending</label>
+                <label for="f-completed">Completed</label>
+                <label for="f-cancelled">Cancelled</label>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>Customer</th>
+                      <th>Car Model</th>
+                      <th>Booking Date</th>
+                      <th>Days</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="bookingShowList">
+                    
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ CUSTOMERS ============ -->
+          <div class="page" id="page-customers">
+            <div class="page-heading">
+              <div>
+                <h3>Customers</h3>
+                <p>People who have rented from you.</p>
+              </div>
+             <div>
+               <input type="search" placeholder="Search customer..." class="form-control">
+             </div>
+            </div>
+
+            <div class="booking-section">
+              <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Email</th>
+                      <th>Phone</th>
+                      <th>Bookings</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customerinfo">
+                   
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ PAYMENTS ============ -->
+          <div class="page" id="page-payments">
+            <div class="page-heading">
+              <div>
+                <h3>Payments</h3>
+                <p>Track income and transactions.</p>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-12 col-md-4">
+                <div class="stat-card">
+                  <div class="stat-icon green">
+                    <i class="bi bi-cash-stack"></i>
+                  </div>
+                  <p>Received</p>
+                  <h3 class="totapriceShow">$</h3>
+                  <small>This month</small>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="stat-card">
+                  <div class="stat-icon orange">
+                    <i class="bi bi-hourglass-split"></i>
+                  </div>
+                  <p>Pending</p>
+                  <h3>$0</h3>
+                  <small>Awaiting payment</small>
+                </div>
+              </div>
+              <div class="col-12 col-md-4">
+                <div class="stat-card">
+                  <div class="stat-icon blue">
+                    <i class="bi bi-arrow-return-left"></i>
+                  </div>
+                  <p>Refunded</p>
+                  <h3>$0</h3>
+                  <small>This month</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="booking-section">
+              <div class="section-heading">
+                <div>
+                  <h5>Transactions</h5>
+                  <p>Latest payment activity.</p>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Transaction</th>
+                      <th>Customer</th>
+                      <th>Method</th>
+                      <th>Date</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="showpaymetlist">
+                   
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ SETTINGS ============ -->
+          <div class="page" id="page-settings">
+            <div class="page-heading">
+              <div>
+                <h3>Settings</h3>
+                <p>Manage your account and business details.</p>
+              </div>
+            </div>
+
+            <div class="booking-section">
+              <form>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Business Name</label
+                    ><input class="form-control" value="CAR. Rent" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Admin Name</label
+                    ><input class="form-control" value="Admin" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Email</label
+                    ><input
+                      type="email"
+                      class="form-control"
+                      value="admin@carrent.com"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Phone</label
+                    ><input class="form-control" value="+1 555 0100" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Currency</label>
+                    <select class="form-select">
+                      <option>USD ($)</option>
+                      <option>EUR (€)</option>
+                      <option>KHR (៛)</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Password</label
+                    ><input
+                      type="password"
+                      class="form-control"
+                      value="password"
+                    />
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check form-switch">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="notif"
+                        checked
+                      /><label class="form-check-label" for="notif"
+                        >Email me about new bookings</label
+                      >
+                    </div>
+                  </div>
+                </div>
+                <button class="add-btn mt-4" type="button">Save Changes</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- ============ HELP CENTER ============ -->
+          <div class="page" id="page-help">
+            <div class="page-heading">
+              <div>
+                <h3>Help Center</h3>
+                <p>Answers to common questions.</p>
+              </div>
+            </div>
+
+            <div class="booking-section">
+              <div class="faq">
+                <details name="faq" open>
+                  <summary>How do I add a new car?</summary>
+                  <p>
+                    Open <strong>My Cars</strong> and click
+                    <em>Add New Car</em>, then fill in the model, type and daily
+                    rate.
+                  </p>
+                </details>
+                <details name="faq">
+                  <summary>How do I confirm a pending booking?</summary>
+                  <p>
+                    Go to <strong>Bookings</strong>, filter by
+                    <em>Pending</em> and review each reservation.
+                  </p>
+                </details>
+                <details name="faq">
+                  <summary>Where can I see my earnings?</summary>
+                  <p>
+                    The <strong>Payments</strong> page shows received, pending
+                    and refunded amounts with every transaction.
+                  </p>
+                </details>
+              </div>
+              <p class="mt-4 mb-0 text-secondary">
+                <i class="bi bi-envelope me-2"></i>Still stuck? Email
+                support@carrent.com
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+
+    <script src="data/data.js"></script>
+    <script  src="dashboard/dashboard.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

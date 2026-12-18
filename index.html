@@ -257,9 +257,6 @@
       // for client side
       let correctEmail = "user@gmail.com";
       let correctPassword = "123456";
-      //for admin
-      let admincorrectEmail = "admin@gmail.com";
-      let admincorrectPassword = "1234567";
 
       // Login Authentication
       let loginForm = document.getElementById("loginForm");
@@ -288,36 +285,6 @@
           setTimeout(function () {
             window.location.href = "home.html";
           }, 1000);
-        }
-
-        // Admin Login
-        else if (
-          email === admincorrectEmail &&
-          password === admincorrectPassword
-        ) {
-          message.innerHTML = `
-            <div class="alert alert-success py-2">
-                <i class="bi bi-check-circle"></i>
-                Admin login successful!
-            </div>
-        `;
-
-          localStorage.setItem("isLogin", "true");
-          localStorage.setItem("role", "admin");
-
-          setTimeout(function () {
-            window.location.href = "dashboard.html";
-          }, 1000);
-        }
-
-        // Incorrect Login
-        else {
-          message.innerHTML = `
-            <div class="alert alert-danger py-2">
-                <i class="bi bi-exclamation-circle"></i>
-                Incorrect email or password!
-            </div>
-        `;
         }
       });
 
