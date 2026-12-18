@@ -73,7 +73,7 @@ addCarForm.addEventListener("submit", function (e) {
 
 let avatr1 = JSON.parse(localStorage.getItem("AvatrCar")) || [];
 let bmw1 = JSON.parse(localStorage.getItem("bmwCar")) || [];
-let total1 = [...avatr1,...bmw1]
+let total1 = [...avatr1, ...bmw1];
 
 function showListAvatr(cars, containerId, key) {
   let containerCar = document.getElementById(containerId);
@@ -238,67 +238,98 @@ function deleteCar(key, id) {
 
 let customerlist = JSON.parse(localStorage.getItem("customer")) || [];
 
-let showTotalCustomer = customerlist.length
-let totalCustomer = document.getElementById("totalCustomerShow")
-totalCustomer.innerHTML = showTotalCustomer
+let showTotalCustomer = customerlist.length;
+let totalCustomer = document.getElementById("totalCustomerShow");
+totalCustomer.innerHTML = showTotalCustomer;
 
 function customerShow() {
   let customershow = document.getElementById("customerinfo");
 
   customershow.innerHTML = "";
 
-  customerlist.forEach((customerShow) => {
+  customerlist.forEach((customer) => {
+    // Get first letter of customer name
+    let firstLetter = customer.name
+      ? customer.name.trim().charAt(0).toUpperCase()
+      : "?";
+
     customershow.innerHTML += `
-                    <tr>
-                      <td>
-                        <div class="customer">
-                          <img src="https://i.pravatar.cc/100?img=11" /><span
-                            >${customerShow.name}</span
-                          >
+            <tr>
+                <td>
+                    <div class="customer">
+                        <div class="customer-avatar">
+                            ${firstLetter}
                         </div>
-                      </td>
-                      <td>${customerShow.email}</td>
-                      <td>${customerShow.phone}</td>
-                      <td>1</td>
-                       <td><span class="status confirmed">Confirmed</span></td>
-                    </tr>
-    `;
+                        <span>${customer.name}</span>
+                    </div>
+                </td>
+
+                <td>${customer.email}</td>
+                <td>${customer.phone}</td>
+                <td>1</td>
+                <td>
+                    <span class="status confirmed">Confirmed</span>
+                </td>
+            </tr>
+        `;
   });
 }
+
 customerShow();
 
+
+let id = 0;
+
+function generateID() {
+    id++;
+    return id;
+}
 let getBooking = JSON.parse(localStorage.getItem("bookingCart")) || [];
 
 function bookingShowTable() {
-  // let getBooking = JSON.parse(localStorage.getItem("bookingCart")) || []
   let BookingShowList = document.getElementById("bookingShowList");
 
   BookingShowList.innerHTML = "";
 
   getBooking.forEach((booking) => {
+    // Get first letter of customer name
+    let firstLetter = booking.nameCustomer
+      ? booking.nameCustomer.trim().charAt(0).toUpperCase()
+      : "?";
+
     BookingShowList.innerHTML += `
-                    <tr data-status="confirmed">
-                      <td>#1048</td>
-                      <td>
-                        <div class="customer">
-                          <img src="https://i.pravatar.cc/100?img=11" /><span
-                            >${booking.nameCustomer}</span
-                          >
+            <tr data-status="confirmed">
+
+                <td>${generateID()}</td>
+
+                <td>
+                    <div class="customer">
+                        <div class="customer-avatar">
+                            ${firstLetter}
                         </div>
-                      </td>
-                      <td>${booking.name}</td>
-                      <td>${booking.pickupDate}</td>
-                      <td>${booking.totalDays}</td>
-                      <td>$${booking.totalPrice}</td>
-                      <td><span class="status confirmed">Confirmed</span></td>
-                      <td>
-                        <i class="bi bi-pencil-square"></i>
-                        <i class="bi bi-trash3 ms-2"></i>
-                      </td>
-                    </tr>
-    `;
+                        <span>${booking.nameCustomer}</span>
+                    </div>
+                </td>
+
+                <td>${booking.name}</td>
+                <td>${booking.pickupDate}</td>
+                <td>${booking.totalDays}</td>
+                <td>$${booking.totalPrice}</td>
+
+                <td>
+                    <span class="status confirmed">Confirmed</span>
+                </td>
+
+                <td>
+                    <i class="bi bi-pencil-square"></i>
+                    <i class="bi bi-trash3 ms-2"></i>
+                </td>
+
+            </tr>
+        `;
   });
 }
+
 bookingShowTable();
 
 let recentBooking = JSON.parse(localStorage.getItem("bookingCart"));
@@ -308,16 +339,20 @@ function recentShow() {
   showRecent.innerHTML = "";
 
   recentBooking.forEach((recent) => {
+    let firstLeter = recent.nameCustomer
+      ? recent.nameCustomer.trim().charAt(0).toUpperCase()
+      : "?";
     showRecent.innerHTML += `
                     <tr data-status="confirmed">
                     
-                      <td>
-                        <div class="customer">
-                          <img src="https://i.pravatar.cc/100?img=11" /><span
-                            >${recent.nameCustomer}</span
-                          >
+                    <td>
+                      <div class="customer">
+                        <div class="customer-avatar"> 
+                            ${firstLeter}
                         </div>
-                      </td>
+                        <span>${recent.nameCustomer}</span>
+                    </div>
+                   </td>
                       <td>${recent.name}</td>
                       <td>${recent.pickupDate}</td>
                   
@@ -330,10 +365,52 @@ function recentShow() {
 }
 recentShow();
 
-let totalCar = total1.length
-let showTotalCar = document.getElementById("totalCar")
-showTotalCar.innerHTML = totalCar
+let totalCar = total1.length;
+let showTotalCar = document.getElementById("totalCar");
+showTotalCar.innerHTML = totalCar;
 
-let totalbook = recentBooking.length
-let showTotalBooking = document.getElementById("totalBookingShow")
-showTotalBooking.innerHTML = totalbook
+let totalbook = recentBooking.length;
+let showTotalBooking = document.getElementById("totalBookingShow");
+showTotalBooking.innerHTML = totalbook;
+
+let totalRevenue = recentBooking.reduce((total, booking) => {
+  return total + Number(booking.totalPrice);
+}, 0);
+
+// console.log(totalRevenue);
+
+function calculateRevenue() {
+  let bookings = JSON.parse(localStorage.getItem("bookingCart")) || [];
+
+  let totalRevenue = bookings.reduce((total, booking) => {
+    return total + Number(booking.totalPrice || 0);
+  }, 0);
+
+  let showTwototalprice = document.getElementsByClassName("totapriceShow");
+  for (let element of showTwototalprice) {
+    element.innerHTML = "$ " + totalRevenue;
+  }
+}
+calculateRevenue();
+
+//payment Show
+let showPayment = JSON.parse(localStorage.getItem("bookingCart")) || [];
+
+function showpayment() {
+  let showlistpayment = document.getElementById("showpaymetlist");
+  showlistpayment.innerHTML = "";
+
+  showPayment.forEach((payment) => {
+    showlistpayment.innerHTML += `
+                    <tr>
+                      <td>${payment.id}</td>
+                      <td>${payment.nameCustomer}</td>
+                      <td><i class="bi bi-credit-card me-1"></i> Card</td>
+                      <td>${payment.pickupDate}</td>
+                      <td>$ ${payment.totalPrice}</td>
+                      <td><span class="status confirmed">Paid</span></td>
+                    </tr>
+    `;
+  });
+}
+showpayment()
